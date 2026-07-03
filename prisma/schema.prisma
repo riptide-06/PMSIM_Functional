@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  isGuest   Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  attempts   RepAttempt[]
+  magicLinks MagicLinkToken[]
+}
+
+model MagicLinkToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  email     String
+  userId    String?
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Rep {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  scenarioSetup String // markdown shown to the user before the rep starts
+  userRole      String // e.g. "Product Manager running the daily standup"
+  turnBudget    Int
+  objective     String // the objective shown to the user at all times
+  rubric        Json // array of { criterion, framework, weight, description }
+  goldExemplar  String // hidden from user; grader reference + "strong PM" replay
+  createdAt     DateTime @default(now())
+
+  agents   Agent[]
+  attempts RepAttempt[]
+}
+
+model Agent {
+  id                   String @id @default(cuid())
+  repId                String
+  name                 String
+  role                 String
+  personality          String
+  hiddenTruth          String // the thing they're evasive about
+  systemPromptTemplate String
+
+  rep Rep @relation(fields: [repId], references: [id], onDelete: Cascade)
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  GRADING
+  COMPLETED
+}
+
+model RepAttempt {
+  id           String        @id @default(cuid())
+  userId       String
+  repId        String
+  status       AttemptStatus @default(IN_PROGRESS)
+  transcript   Json          @default("[]") // array of { role: "user" | "agent", name, content, turn }
+  userTurns    Int           @default(0) // server-side turn budget enforcement
+  scores       Json? // per-criterion { criterion, score }
+  overallScore Float?
+  feedback     Json? // per-criterion cited-moment notes
+  createdAt    DateTime      @default(now())
+  completedAt  DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rep  Rep  @relation(fields: [repId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
