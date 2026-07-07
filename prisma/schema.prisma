@@ -29,15 +29,21 @@ model MagicLinkToken {
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 }
 
+enum RepType {
+  CONVERSATION
+  ARTIFACT // reserved for a future build — do not implement
+}
+
 model Rep {
   id            String   @id @default(cuid())
   slug          String   @unique
+  type          RepType  @default(CONVERSATION)
   title         String
   scenarioSetup String // markdown shown to the user before the rep starts
   userRole      String // e.g. "Product Manager running the daily standup"
   turnBudget    Int
   objective     String // the objective shown to the user at all times
-  rubric        Json // array of { criterion, framework, weight, description }
+  rubric        Json // array of { criterion, family, framework, weight, description }
   goldExemplar  String // hidden from user; grader reference + "strong PM" replay
   createdAt     DateTime @default(now())
 
@@ -45,14 +51,31 @@ model Rep {
   attempts RepAttempt[]
 }
 
+// A character is pure structured seed data (build plan §2.3). The engine
+// renders one generic system prompt from these fields; adding an agent must
+// never require engine-code changes.
 model Agent {
-  id                   String @id @default(cuid())
-  repId                String
-  name                 String
-  role                 String
-  personality          String
-  hiddenTruth          String // the thing they're evasive about
-  systemPromptTemplate String
+  id          String @id @default(cuid())
+  repId       String
+  name        String
+  role        String
+  personality String
+  scene       String @default("") // the scene as the character experiences it
+  hiddenTruth String // the thing they're evasive about
+
+  resistanceLevel Int  @default(2) // 1-3 overall difficulty
+  // [{ path: "safety"|"evidence"|"stakes"|"directness", sensitivity: 0-3, notes }]
+  unlockPaths     Json @default("[]")
+  // observable tells while guarded, e.g. ["scope-minimizing", "date-shaped non-answers"]
+  tells           Json @default("[]")
+  // what opening up vs shutting down OBSERVABLY looks like for this character;
+  // drives the counterpart-trajectory grading pass.
+  // { measures: string, openingUp: string[], shuttingDown: string[], exitStateSpec: string }
+  counterpartSignalSpec Json @default("{}")
+  // in-character description of valid end states (confession arc + non-confession)
+  exitConditions        String @default("")
+  // light humanization notes: small talk, mood texture, imperfect recall
+  humanization          String @default("")
 
   rep Rep @relation(fields: [repId], references: [id], onDelete: Cascade)
 }
@@ -70,9 +93,17 @@ model RepAttempt {
   status       AttemptStatus @default(IN_PROGRESS)
   transcript   Json          @default("[]") // array of { role: "user" | "agent", name, content, turn }
   userTurns    Int           @default(0) // server-side turn budget enforcement
-  scores       Json? // per-criterion { criterion, score }
-  overallScore Float?
-  feedback     Json? // per-criterion cited-moment notes
+  scores       Json? // legacy v1 per-criterion { criterion, score }
+  overallScore Float? // legacy v1 — no longer rendered anywhere
+  feedback     Json? // grader v2 result (headline, style line, bands, trajectory…)
+
+  // Grader v2 (build plan §2.4)
+  styleProfile   Json? // step 1: { warmth, structure, label, evidence }
+  trajectory     Json? // step 3: counterpart trajectory + cited evidence
+  criterionBands Json? // step 4: [{ criterion, family, band, quote, … }]
+  // numeric 0-100 per criterion — BACKGROUND ONLY, never rendered; kept for
+  // progress trends and the future data flywheel.
+  internalScores Json?
   createdAt    DateTime      @default(now())
   completedAt  DateTime?
 

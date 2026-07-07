@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const RepType = {
+  CONVERSATION: 'CONVERSATION',
+  ARTIFACT: 'ARTIFACT'
+} as const
+
+export type RepType = (typeof RepType)[keyof typeof RepType]
+
+
 export const AttemptStatus = {
   IN_PROGRESS: 'IN_PROGRESS',
   GRADING: 'GRADING',

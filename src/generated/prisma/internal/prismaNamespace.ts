@@ -843,6 +843,7 @@ export type MagicLinkTokenScalarFieldEnum = (typeof MagicLinkTokenScalarFieldEnu
 export const RepScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
+  type: 'type',
   title: 'title',
   scenarioSetup: 'scenarioSetup',
   userRole: 'userRole',
@@ -862,8 +863,14 @@ export const AgentScalarFieldEnum = {
   name: 'name',
   role: 'role',
   personality: 'personality',
+  scene: 'scene',
   hiddenTruth: 'hiddenTruth',
-  systemPromptTemplate: 'systemPromptTemplate'
+  resistanceLevel: 'resistanceLevel',
+  unlockPaths: 'unlockPaths',
+  tells: 'tells',
+  counterpartSignalSpec: 'counterpartSignalSpec',
+  exitConditions: 'exitConditions',
+  humanization: 'humanization'
 } as const
 
 export type AgentScalarFieldEnum = (typeof AgentScalarFieldEnum)[keyof typeof AgentScalarFieldEnum]
@@ -879,6 +886,10 @@ export const RepAttemptScalarFieldEnum = {
   scores: 'scores',
   overallScore: 'overallScore',
   feedback: 'feedback',
+  styleProfile: 'styleProfile',
+  trajectory: 'trajectory',
+  criterionBands: 'criterionBands',
+  internalScores: 'internalScores',
   createdAt: 'createdAt',
   completedAt: 'completedAt'
 } as const
@@ -972,6 +983,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'RepType'
+ */
+export type EnumRepTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RepType'>
+    
+
+
+/**
+ * Reference to a field of type 'RepType[]'
+ */
+export type ListEnumRepTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RepType[]'>
     
 
 

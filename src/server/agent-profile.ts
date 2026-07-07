@@ -1,0 +1,74 @@
+import { z } from "zod";
+
+/**
+ * Structured character definition (build plan §2.3). Everything about a
+ * character lives in the Agent record as data conforming to these schemas;
+ * the engine renders one generic system prompt from it. Adding an agent must
+ * never require engine-code changes — if it does, extend this template.
+ */
+
+export const unlockPathSchema = z.object({
+  /** The approach a PM can take to unlock this character. */
+  path: z.enum(["safety", "evidence", "stakes", "directness"]),
+  /**
+   * 0-3: how strongly this character responds to the path.
+   * 3 = primary unlock; 2 = viable; 1 = works only with trust established;
+   * 0 = actively backfires.
+   */
+  sensitivity: z.number().int().min(0).max(3),
+  /** What a sufficient attempt on this path looks like for THIS character. */
+  notes: z.string(),
+});
+
+export const counterpartSignalSpecSchema = z.object({
+  /** What dimension the trajectory pass measures for this character
+   *  (e.g. "psychological safety / openness" vs "confidence / trust"). */
+  measures: z.string(),
+  /** Observable behaviors that indicate the conversation is working. */
+  openingUp: z.array(z.string()),
+  /** Observable behaviors that indicate guarding/shutdown — including any
+   *  false-positive tells (e.g. cheerful agreement + zero specifics). */
+  shuttingDown: z.array(z.string()),
+  /** What a healthy vs unhealthy exit state observably looks like. */
+  exitStateSpec: z.string(),
+});
+
+export const agentProfileSchema = z.object({
+  name: z.string(),
+  role: z.string(),
+  personality: z.string(),
+  scene: z.string(),
+  hiddenTruth: z.string(),
+  resistanceLevel: z.number().int().min(1).max(3),
+  unlockPaths: z.array(unlockPathSchema),
+  tells: z.array(z.string()),
+  counterpartSignalSpec: counterpartSignalSpecSchema,
+  exitConditions: z.string(),
+  humanization: z.string(),
+});
+
+export type UnlockPath = z.infer<typeof unlockPathSchema>;
+export type CounterpartSignalSpec = z.infer<typeof counterpartSignalSpecSchema>;
+export type AgentProfile = z.infer<typeof agentProfileSchema>;
+
+/** Parse an Agent DB row (Json columns) into a validated profile. */
+export function parseAgentProfile(row: {
+  name: string;
+  role: string;
+  personality: string;
+  scene: string;
+  hiddenTruth: string;
+  resistanceLevel: number;
+  unlockPaths: unknown;
+  tells: unknown;
+  counterpartSignalSpec: unknown;
+  exitConditions: string;
+  humanization: string;
+}): AgentProfile {
+  return agentProfileSchema.parse({
+    ...row,
+    unlockPaths: row.unlockPaths ?? [],
+    tells: row.tells ?? [],
+    counterpartSignalSpec: row.counterpartSignalSpec ?? {},
+  });
+}

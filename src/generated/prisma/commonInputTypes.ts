@@ -148,6 +148,13 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumRepTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.RepType | Prisma.EnumRepTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRepTypeFilter<$PrismaModel> | $Enums.RepType
+}
+
 export type IntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -181,6 +188,16 @@ export type JsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type EnumRepTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RepType | Prisma.EnumRepTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRepTypeWithAggregatesFilter<$PrismaModel> | $Enums.RepType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRepTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRepTypeFilter<$PrismaModel>
 }
 
 export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -466,6 +483,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumRepTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.RepType | Prisma.EnumRepTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRepTypeFilter<$PrismaModel> | $Enums.RepType
+}
+
+export type NestedEnumRepTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RepType | Prisma.EnumRepTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RepType[] | Prisma.ListEnumRepTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRepTypeWithAggregatesFilter<$PrismaModel> | $Enums.RepType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRepTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRepTypeFilter<$PrismaModel>
 }
 
 export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {

@@ -68,6 +68,10 @@ export type RepAttemptCountAggregateOutputType = {
   scores: number
   overallScore: number
   feedback: number
+  styleProfile: number
+  trajectory: number
+  criterionBands: number
+  internalScores: number
   createdAt: number
   completedAt: number
   _all: number
@@ -116,6 +120,10 @@ export type RepAttemptCountAggregateInputType = {
   scores?: true
   overallScore?: true
   feedback?: true
+  styleProfile?: true
+  trajectory?: true
+  criterionBands?: true
+  internalScores?: true
   createdAt?: true
   completedAt?: true
   _all?: true
@@ -217,6 +225,10 @@ export type RepAttemptGroupByOutputType = {
   scores: runtime.JsonValue | null
   overallScore: number | null
   feedback: runtime.JsonValue | null
+  styleProfile: runtime.JsonValue | null
+  trajectory: runtime.JsonValue | null
+  criterionBands: runtime.JsonValue | null
+  internalScores: runtime.JsonValue | null
   createdAt: Date
   completedAt: Date | null
   _count: RepAttemptCountAggregateOutputType | null
@@ -254,6 +266,10 @@ export type RepAttemptWhereInput = {
   scores?: Prisma.JsonNullableFilter<"RepAttempt">
   overallScore?: Prisma.FloatNullableFilter<"RepAttempt"> | number | null
   feedback?: Prisma.JsonNullableFilter<"RepAttempt">
+  styleProfile?: Prisma.JsonNullableFilter<"RepAttempt">
+  trajectory?: Prisma.JsonNullableFilter<"RepAttempt">
+  criterionBands?: Prisma.JsonNullableFilter<"RepAttempt">
+  internalScores?: Prisma.JsonNullableFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"RepAttempt"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -270,6 +286,10 @@ export type RepAttemptOrderByWithRelationInput = {
   scores?: Prisma.SortOrderInput | Prisma.SortOrder
   overallScore?: Prisma.SortOrderInput | Prisma.SortOrder
   feedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  styleProfile?: Prisma.SortOrderInput | Prisma.SortOrder
+  trajectory?: Prisma.SortOrderInput | Prisma.SortOrder
+  criterionBands?: Prisma.SortOrderInput | Prisma.SortOrder
+  internalScores?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -289,6 +309,10 @@ export type RepAttemptWhereUniqueInput = Prisma.AtLeast<{
   scores?: Prisma.JsonNullableFilter<"RepAttempt">
   overallScore?: Prisma.FloatNullableFilter<"RepAttempt"> | number | null
   feedback?: Prisma.JsonNullableFilter<"RepAttempt">
+  styleProfile?: Prisma.JsonNullableFilter<"RepAttempt">
+  trajectory?: Prisma.JsonNullableFilter<"RepAttempt">
+  criterionBands?: Prisma.JsonNullableFilter<"RepAttempt">
+  internalScores?: Prisma.JsonNullableFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"RepAttempt"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -305,6 +329,10 @@ export type RepAttemptOrderByWithAggregationInput = {
   scores?: Prisma.SortOrderInput | Prisma.SortOrder
   overallScore?: Prisma.SortOrderInput | Prisma.SortOrder
   feedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  styleProfile?: Prisma.SortOrderInput | Prisma.SortOrder
+  trajectory?: Prisma.SortOrderInput | Prisma.SortOrder
+  criterionBands?: Prisma.SortOrderInput | Prisma.SortOrder
+  internalScores?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.RepAttemptCountOrderByAggregateInput
@@ -327,6 +355,10 @@ export type RepAttemptScalarWhereWithAggregatesInput = {
   scores?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
   overallScore?: Prisma.FloatNullableWithAggregatesFilter<"RepAttempt"> | number | null
   feedback?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
+  styleProfile?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
+  trajectory?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
+  criterionBands?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
+  internalScores?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RepAttempt"> | Date | string | null
 }
@@ -339,6 +371,10 @@ export type RepAttemptCreateInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutAttemptsInput
@@ -355,6 +391,10 @@ export type RepAttemptUncheckedCreateInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
 }
@@ -367,6 +407,10 @@ export type RepAttemptUpdateInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
@@ -383,6 +427,10 @@ export type RepAttemptUncheckedUpdateInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -397,6 +445,10 @@ export type RepAttemptCreateManyInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
 }
@@ -409,6 +461,10 @@ export type RepAttemptUpdateManyMutationInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -423,6 +479,10 @@ export type RepAttemptUncheckedUpdateManyInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -447,6 +507,10 @@ export type RepAttemptCountOrderByAggregateInput = {
   scores?: Prisma.SortOrder
   overallScore?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
+  styleProfile?: Prisma.SortOrder
+  trajectory?: Prisma.SortOrder
+  criterionBands?: Prisma.SortOrder
+  internalScores?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
 }
@@ -587,6 +651,10 @@ export type RepAttemptCreateWithoutUserInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
   rep: Prisma.RepCreateNestedOneWithoutAttemptsInput
@@ -601,6 +669,10 @@ export type RepAttemptUncheckedCreateWithoutUserInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
 }
@@ -644,6 +716,10 @@ export type RepAttemptScalarWhereInput = {
   scores?: Prisma.JsonNullableFilter<"RepAttempt">
   overallScore?: Prisma.FloatNullableFilter<"RepAttempt"> | number | null
   feedback?: Prisma.JsonNullableFilter<"RepAttempt">
+  styleProfile?: Prisma.JsonNullableFilter<"RepAttempt">
+  trajectory?: Prisma.JsonNullableFilter<"RepAttempt">
+  criterionBands?: Prisma.JsonNullableFilter<"RepAttempt">
+  internalScores?: Prisma.JsonNullableFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"RepAttempt"> | Date | string | null
 }
@@ -656,6 +732,10 @@ export type RepAttemptCreateWithoutRepInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutAttemptsInput
@@ -670,6 +750,10 @@ export type RepAttemptUncheckedCreateWithoutRepInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
 }
@@ -709,6 +793,10 @@ export type RepAttemptCreateManyUserInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
 }
@@ -721,6 +809,10 @@ export type RepAttemptUpdateWithoutUserInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rep?: Prisma.RepUpdateOneRequiredWithoutAttemptsNestedInput
@@ -735,6 +827,10 @@ export type RepAttemptUncheckedUpdateWithoutUserInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -748,6 +844,10 @@ export type RepAttemptUncheckedUpdateManyWithoutUserInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -761,6 +861,10 @@ export type RepAttemptCreateManyRepInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
 }
@@ -773,6 +877,10 @@ export type RepAttemptUpdateWithoutRepInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
@@ -787,6 +895,10 @@ export type RepAttemptUncheckedUpdateWithoutRepInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -800,6 +912,10 @@ export type RepAttemptUncheckedUpdateManyWithoutRepInput = {
   scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -816,6 +932,10 @@ export type RepAttemptSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   scores?: boolean
   overallScore?: boolean
   feedback?: boolean
+  styleProfile?: boolean
+  trajectory?: boolean
+  criterionBands?: boolean
+  internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -832,6 +952,10 @@ export type RepAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   scores?: boolean
   overallScore?: boolean
   feedback?: boolean
+  styleProfile?: boolean
+  trajectory?: boolean
+  criterionBands?: boolean
+  internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -848,6 +972,10 @@ export type RepAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   scores?: boolean
   overallScore?: boolean
   feedback?: boolean
+  styleProfile?: boolean
+  trajectory?: boolean
+  criterionBands?: boolean
+  internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -864,11 +992,15 @@ export type RepAttemptSelectScalar = {
   scores?: boolean
   overallScore?: boolean
   feedback?: boolean
+  styleProfile?: boolean
+  trajectory?: boolean
+  criterionBands?: boolean
+  internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
 }
 
-export type RepAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "repId" | "status" | "transcript" | "userTurns" | "scores" | "overallScore" | "feedback" | "createdAt" | "completedAt", ExtArgs["result"]["repAttempt"]>
+export type RepAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "repId" | "status" | "transcript" | "userTurns" | "scores" | "overallScore" | "feedback" | "styleProfile" | "trajectory" | "criterionBands" | "internalScores" | "createdAt" | "completedAt", ExtArgs["result"]["repAttempt"]>
 export type RepAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
@@ -898,6 +1030,10 @@ export type $RepAttemptPayload<ExtArgs extends runtime.Types.Extensions.Internal
     scores: runtime.JsonValue | null
     overallScore: number | null
     feedback: runtime.JsonValue | null
+    styleProfile: runtime.JsonValue | null
+    trajectory: runtime.JsonValue | null
+    criterionBands: runtime.JsonValue | null
+    internalScores: runtime.JsonValue | null
     createdAt: Date
     completedAt: Date | null
   }, ExtArgs["result"]["repAttempt"]>
@@ -1334,6 +1470,10 @@ export interface RepAttemptFieldRefs {
   readonly scores: Prisma.FieldRef<"RepAttempt", 'Json'>
   readonly overallScore: Prisma.FieldRef<"RepAttempt", 'Float'>
   readonly feedback: Prisma.FieldRef<"RepAttempt", 'Json'>
+  readonly styleProfile: Prisma.FieldRef<"RepAttempt", 'Json'>
+  readonly trajectory: Prisma.FieldRef<"RepAttempt", 'Json'>
+  readonly criterionBands: Prisma.FieldRef<"RepAttempt", 'Json'>
+  readonly internalScores: Prisma.FieldRef<"RepAttempt", 'Json'>
   readonly createdAt: Prisma.FieldRef<"RepAttempt", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"RepAttempt", 'DateTime'>
 }

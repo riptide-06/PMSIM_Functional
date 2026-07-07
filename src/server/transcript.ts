@@ -16,9 +16,21 @@ export function parseTranscript(raw: unknown): TranscriptEntry[] {
   return transcriptSchema.parse(raw ?? []);
 }
 
+/** Competency family a rubric criterion rolls up to (profile aggregation). */
+export const criterionFamilySchema = z.enum([
+  "discovery",
+  "listening",
+  "action",
+  "prioritization",
+  "pressure_comm",
+]);
+
+export type CriterionFamily = z.infer<typeof criterionFamilySchema>;
+
 /** Rubric criterion as stored on Rep.rubric (JSON). */
 export const rubricCriterionSchema = z.object({
   criterion: z.string(),
+  family: criterionFamilySchema,
   framework: z.string(),
   weight: z.number(),
   description: z.string(),

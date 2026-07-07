@@ -37,6 +37,7 @@ export type RepSumAggregateOutputType = {
 export type RepMinAggregateOutputType = {
   id: string | null
   slug: string | null
+  type: $Enums.RepType | null
   title: string | null
   scenarioSetup: string | null
   userRole: string | null
@@ -49,6 +50,7 @@ export type RepMinAggregateOutputType = {
 export type RepMaxAggregateOutputType = {
   id: string | null
   slug: string | null
+  type: $Enums.RepType | null
   title: string | null
   scenarioSetup: string | null
   userRole: string | null
@@ -61,6 +63,7 @@ export type RepMaxAggregateOutputType = {
 export type RepCountAggregateOutputType = {
   id: number
   slug: number
+  type: number
   title: number
   scenarioSetup: number
   userRole: number
@@ -84,6 +87,7 @@ export type RepSumAggregateInputType = {
 export type RepMinAggregateInputType = {
   id?: true
   slug?: true
+  type?: true
   title?: true
   scenarioSetup?: true
   userRole?: true
@@ -96,6 +100,7 @@ export type RepMinAggregateInputType = {
 export type RepMaxAggregateInputType = {
   id?: true
   slug?: true
+  type?: true
   title?: true
   scenarioSetup?: true
   userRole?: true
@@ -108,6 +113,7 @@ export type RepMaxAggregateInputType = {
 export type RepCountAggregateInputType = {
   id?: true
   slug?: true
+  type?: true
   title?: true
   scenarioSetup?: true
   userRole?: true
@@ -208,6 +214,7 @@ export type RepGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type RepGroupByOutputType = {
   id: string
   slug: string
+  type: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -244,6 +251,7 @@ export type RepWhereInput = {
   NOT?: Prisma.RepWhereInput | Prisma.RepWhereInput[]
   id?: Prisma.StringFilter<"Rep"> | string
   slug?: Prisma.StringFilter<"Rep"> | string
+  type?: Prisma.EnumRepTypeFilter<"Rep"> | $Enums.RepType
   title?: Prisma.StringFilter<"Rep"> | string
   scenarioSetup?: Prisma.StringFilter<"Rep"> | string
   userRole?: Prisma.StringFilter<"Rep"> | string
@@ -259,6 +267,7 @@ export type RepWhereInput = {
 export type RepOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   title?: Prisma.SortOrder
   scenarioSetup?: Prisma.SortOrder
   userRole?: Prisma.SortOrder
@@ -277,6 +286,7 @@ export type RepWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.RepWhereInput | Prisma.RepWhereInput[]
   OR?: Prisma.RepWhereInput[]
   NOT?: Prisma.RepWhereInput | Prisma.RepWhereInput[]
+  type?: Prisma.EnumRepTypeFilter<"Rep"> | $Enums.RepType
   title?: Prisma.StringFilter<"Rep"> | string
   scenarioSetup?: Prisma.StringFilter<"Rep"> | string
   userRole?: Prisma.StringFilter<"Rep"> | string
@@ -292,6 +302,7 @@ export type RepWhereUniqueInput = Prisma.AtLeast<{
 export type RepOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   title?: Prisma.SortOrder
   scenarioSetup?: Prisma.SortOrder
   userRole?: Prisma.SortOrder
@@ -313,6 +324,7 @@ export type RepScalarWhereWithAggregatesInput = {
   NOT?: Prisma.RepScalarWhereWithAggregatesInput | Prisma.RepScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Rep"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Rep"> | string
+  type?: Prisma.EnumRepTypeWithAggregatesFilter<"Rep"> | $Enums.RepType
   title?: Prisma.StringWithAggregatesFilter<"Rep"> | string
   scenarioSetup?: Prisma.StringWithAggregatesFilter<"Rep"> | string
   userRole?: Prisma.StringWithAggregatesFilter<"Rep"> | string
@@ -326,6 +338,7 @@ export type RepScalarWhereWithAggregatesInput = {
 export type RepCreateInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -341,6 +354,7 @@ export type RepCreateInput = {
 export type RepUncheckedCreateInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -356,6 +370,7 @@ export type RepUncheckedCreateInput = {
 export type RepUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -371,6 +386,7 @@ export type RepUpdateInput = {
 export type RepUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -386,6 +402,7 @@ export type RepUncheckedUpdateInput = {
 export type RepCreateManyInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -399,6 +416,7 @@ export type RepCreateManyInput = {
 export type RepUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -412,6 +430,7 @@ export type RepUpdateManyMutationInput = {
 export type RepUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -425,6 +444,7 @@ export type RepUncheckedUpdateManyInput = {
 export type RepCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   title?: Prisma.SortOrder
   scenarioSetup?: Prisma.SortOrder
   userRole?: Prisma.SortOrder
@@ -442,6 +462,7 @@ export type RepAvgOrderByAggregateInput = {
 export type RepMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   title?: Prisma.SortOrder
   scenarioSetup?: Prisma.SortOrder
   userRole?: Prisma.SortOrder
@@ -454,6 +475,7 @@ export type RepMaxOrderByAggregateInput = {
 export type RepMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   title?: Prisma.SortOrder
   scenarioSetup?: Prisma.SortOrder
   userRole?: Prisma.SortOrder
@@ -470,6 +492,10 @@ export type RepSumOrderByAggregateInput = {
 export type RepScalarRelationFilter = {
   is?: Prisma.RepWhereInput
   isNot?: Prisma.RepWhereInput
+}
+
+export type EnumRepTypeFieldUpdateOperationsInput = {
+  set?: $Enums.RepType
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -511,6 +537,7 @@ export type RepUpdateOneRequiredWithoutAttemptsNestedInput = {
 export type RepCreateWithoutAgentsInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -525,6 +552,7 @@ export type RepCreateWithoutAgentsInput = {
 export type RepUncheckedCreateWithoutAgentsInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -555,6 +583,7 @@ export type RepUpdateToOneWithWhereWithoutAgentsInput = {
 export type RepUpdateWithoutAgentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -569,6 +598,7 @@ export type RepUpdateWithoutAgentsInput = {
 export type RepUncheckedUpdateWithoutAgentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -583,6 +613,7 @@ export type RepUncheckedUpdateWithoutAgentsInput = {
 export type RepCreateWithoutAttemptsInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -597,6 +628,7 @@ export type RepCreateWithoutAttemptsInput = {
 export type RepUncheckedCreateWithoutAttemptsInput = {
   id?: string
   slug: string
+  type?: $Enums.RepType
   title: string
   scenarioSetup: string
   userRole: string
@@ -627,6 +659,7 @@ export type RepUpdateToOneWithWhereWithoutAttemptsInput = {
 export type RepUpdateWithoutAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -641,6 +674,7 @@ export type RepUpdateWithoutAttemptsInput = {
 export type RepUncheckedUpdateWithoutAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumRepTypeFieldUpdateOperationsInput | $Enums.RepType
   title?: Prisma.StringFieldUpdateOperationsInput | string
   scenarioSetup?: Prisma.StringFieldUpdateOperationsInput | string
   userRole?: Prisma.StringFieldUpdateOperationsInput | string
@@ -695,6 +729,7 @@ export type RepCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.Types.Ex
 export type RepSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  type?: boolean
   title?: boolean
   scenarioSetup?: boolean
   userRole?: boolean
@@ -711,6 +746,7 @@ export type RepSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type RepSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  type?: boolean
   title?: boolean
   scenarioSetup?: boolean
   userRole?: boolean
@@ -724,6 +760,7 @@ export type RepSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
 export type RepSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  type?: boolean
   title?: boolean
   scenarioSetup?: boolean
   userRole?: boolean
@@ -737,6 +774,7 @@ export type RepSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
 export type RepSelectScalar = {
   id?: boolean
   slug?: boolean
+  type?: boolean
   title?: boolean
   scenarioSetup?: boolean
   userRole?: boolean
@@ -747,7 +785,7 @@ export type RepSelectScalar = {
   createdAt?: boolean
 }
 
-export type RepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "scenarioSetup" | "userRole" | "turnBudget" | "objective" | "rubric" | "goldExemplar" | "createdAt", ExtArgs["result"]["rep"]>
+export type RepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "type" | "title" | "scenarioSetup" | "userRole" | "turnBudget" | "objective" | "rubric" | "goldExemplar" | "createdAt", ExtArgs["result"]["rep"]>
 export type RepInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agents?: boolean | Prisma.Rep$agentsArgs<ExtArgs>
   attempts?: boolean | Prisma.Rep$attemptsArgs<ExtArgs>
@@ -765,6 +803,7 @@ export type $RepPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     slug: string
+    type: $Enums.RepType
     title: string
     scenarioSetup: string
     userRole: string
@@ -1200,6 +1239,7 @@ export interface Prisma__RepClient<T, Null = never, ExtArgs extends runtime.Type
 export interface RepFieldRefs {
   readonly id: Prisma.FieldRef<"Rep", 'String'>
   readonly slug: Prisma.FieldRef<"Rep", 'String'>
+  readonly type: Prisma.FieldRef<"Rep", 'RepType'>
   readonly title: Prisma.FieldRef<"Rep", 'String'>
   readonly scenarioSetup: Prisma.FieldRef<"Rep", 'String'>
   readonly userRole: Prisma.FieldRef<"Rep", 'String'>

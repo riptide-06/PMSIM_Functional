@@ -20,8 +20,18 @@ export type AgentModel = runtime.Types.Result.DefaultSelection<Prisma.$AgentPayl
 
 export type AggregateAgent = {
   _count: AgentCountAggregateOutputType | null
+  _avg: AgentAvgAggregateOutputType | null
+  _sum: AgentSumAggregateOutputType | null
   _min: AgentMinAggregateOutputType | null
   _max: AgentMaxAggregateOutputType | null
+}
+
+export type AgentAvgAggregateOutputType = {
+  resistanceLevel: number | null
+}
+
+export type AgentSumAggregateOutputType = {
+  resistanceLevel: number | null
 }
 
 export type AgentMinAggregateOutputType = {
@@ -30,8 +40,11 @@ export type AgentMinAggregateOutputType = {
   name: string | null
   role: string | null
   personality: string | null
+  scene: string | null
   hiddenTruth: string | null
-  systemPromptTemplate: string | null
+  resistanceLevel: number | null
+  exitConditions: string | null
+  humanization: string | null
 }
 
 export type AgentMaxAggregateOutputType = {
@@ -40,8 +53,11 @@ export type AgentMaxAggregateOutputType = {
   name: string | null
   role: string | null
   personality: string | null
+  scene: string | null
   hiddenTruth: string | null
-  systemPromptTemplate: string | null
+  resistanceLevel: number | null
+  exitConditions: string | null
+  humanization: string | null
 }
 
 export type AgentCountAggregateOutputType = {
@@ -50,11 +66,25 @@ export type AgentCountAggregateOutputType = {
   name: number
   role: number
   personality: number
+  scene: number
   hiddenTruth: number
-  systemPromptTemplate: number
+  resistanceLevel: number
+  unlockPaths: number
+  tells: number
+  counterpartSignalSpec: number
+  exitConditions: number
+  humanization: number
   _all: number
 }
 
+
+export type AgentAvgAggregateInputType = {
+  resistanceLevel?: true
+}
+
+export type AgentSumAggregateInputType = {
+  resistanceLevel?: true
+}
 
 export type AgentMinAggregateInputType = {
   id?: true
@@ -62,8 +92,11 @@ export type AgentMinAggregateInputType = {
   name?: true
   role?: true
   personality?: true
+  scene?: true
   hiddenTruth?: true
-  systemPromptTemplate?: true
+  resistanceLevel?: true
+  exitConditions?: true
+  humanization?: true
 }
 
 export type AgentMaxAggregateInputType = {
@@ -72,8 +105,11 @@ export type AgentMaxAggregateInputType = {
   name?: true
   role?: true
   personality?: true
+  scene?: true
   hiddenTruth?: true
-  systemPromptTemplate?: true
+  resistanceLevel?: true
+  exitConditions?: true
+  humanization?: true
 }
 
 export type AgentCountAggregateInputType = {
@@ -82,8 +118,14 @@ export type AgentCountAggregateInputType = {
   name?: true
   role?: true
   personality?: true
+  scene?: true
   hiddenTruth?: true
-  systemPromptTemplate?: true
+  resistanceLevel?: true
+  unlockPaths?: true
+  tells?: true
+  counterpartSignalSpec?: true
+  exitConditions?: true
+  humanization?: true
   _all?: true
 }
 
@@ -125,6 +167,18 @@ export type AgentAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: AgentAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: AgentSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: AgentMinAggregateInputType
@@ -155,6 +209,8 @@ export type AgentGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   _count?: AgentCountAggregateInputType | true
+  _avg?: AgentAvgAggregateInputType
+  _sum?: AgentSumAggregateInputType
   _min?: AgentMinAggregateInputType
   _max?: AgentMaxAggregateInputType
 }
@@ -165,9 +221,17 @@ export type AgentGroupByOutputType = {
   name: string
   role: string
   personality: string
+  scene: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel: number
+  unlockPaths: runtime.JsonValue
+  tells: runtime.JsonValue
+  counterpartSignalSpec: runtime.JsonValue
+  exitConditions: string
+  humanization: string
   _count: AgentCountAggregateOutputType | null
+  _avg: AgentAvgAggregateOutputType | null
+  _sum: AgentSumAggregateOutputType | null
   _min: AgentMinAggregateOutputType | null
   _max: AgentMaxAggregateOutputType | null
 }
@@ -196,8 +260,14 @@ export type AgentWhereInput = {
   name?: Prisma.StringFilter<"Agent"> | string
   role?: Prisma.StringFilter<"Agent"> | string
   personality?: Prisma.StringFilter<"Agent"> | string
+  scene?: Prisma.StringFilter<"Agent"> | string
   hiddenTruth?: Prisma.StringFilter<"Agent"> | string
-  systemPromptTemplate?: Prisma.StringFilter<"Agent"> | string
+  resistanceLevel?: Prisma.IntFilter<"Agent"> | number
+  unlockPaths?: Prisma.JsonFilter<"Agent">
+  tells?: Prisma.JsonFilter<"Agent">
+  counterpartSignalSpec?: Prisma.JsonFilter<"Agent">
+  exitConditions?: Prisma.StringFilter<"Agent"> | string
+  humanization?: Prisma.StringFilter<"Agent"> | string
   rep?: Prisma.XOR<Prisma.RepScalarRelationFilter, Prisma.RepWhereInput>
 }
 
@@ -207,8 +277,14 @@ export type AgentOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
   personality?: Prisma.SortOrder
+  scene?: Prisma.SortOrder
   hiddenTruth?: Prisma.SortOrder
-  systemPromptTemplate?: Prisma.SortOrder
+  resistanceLevel?: Prisma.SortOrder
+  unlockPaths?: Prisma.SortOrder
+  tells?: Prisma.SortOrder
+  counterpartSignalSpec?: Prisma.SortOrder
+  exitConditions?: Prisma.SortOrder
+  humanization?: Prisma.SortOrder
   rep?: Prisma.RepOrderByWithRelationInput
 }
 
@@ -221,8 +297,14 @@ export type AgentWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Agent"> | string
   role?: Prisma.StringFilter<"Agent"> | string
   personality?: Prisma.StringFilter<"Agent"> | string
+  scene?: Prisma.StringFilter<"Agent"> | string
   hiddenTruth?: Prisma.StringFilter<"Agent"> | string
-  systemPromptTemplate?: Prisma.StringFilter<"Agent"> | string
+  resistanceLevel?: Prisma.IntFilter<"Agent"> | number
+  unlockPaths?: Prisma.JsonFilter<"Agent">
+  tells?: Prisma.JsonFilter<"Agent">
+  counterpartSignalSpec?: Prisma.JsonFilter<"Agent">
+  exitConditions?: Prisma.StringFilter<"Agent"> | string
+  humanization?: Prisma.StringFilter<"Agent"> | string
   rep?: Prisma.XOR<Prisma.RepScalarRelationFilter, Prisma.RepWhereInput>
 }, "id">
 
@@ -232,11 +314,19 @@ export type AgentOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
   personality?: Prisma.SortOrder
+  scene?: Prisma.SortOrder
   hiddenTruth?: Prisma.SortOrder
-  systemPromptTemplate?: Prisma.SortOrder
+  resistanceLevel?: Prisma.SortOrder
+  unlockPaths?: Prisma.SortOrder
+  tells?: Prisma.SortOrder
+  counterpartSignalSpec?: Prisma.SortOrder
+  exitConditions?: Prisma.SortOrder
+  humanization?: Prisma.SortOrder
   _count?: Prisma.AgentCountOrderByAggregateInput
+  _avg?: Prisma.AgentAvgOrderByAggregateInput
   _max?: Prisma.AgentMaxOrderByAggregateInput
   _min?: Prisma.AgentMinOrderByAggregateInput
+  _sum?: Prisma.AgentSumOrderByAggregateInput
 }
 
 export type AgentScalarWhereWithAggregatesInput = {
@@ -248,8 +338,14 @@ export type AgentScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Agent"> | string
   role?: Prisma.StringWithAggregatesFilter<"Agent"> | string
   personality?: Prisma.StringWithAggregatesFilter<"Agent"> | string
+  scene?: Prisma.StringWithAggregatesFilter<"Agent"> | string
   hiddenTruth?: Prisma.StringWithAggregatesFilter<"Agent"> | string
-  systemPromptTemplate?: Prisma.StringWithAggregatesFilter<"Agent"> | string
+  resistanceLevel?: Prisma.IntWithAggregatesFilter<"Agent"> | number
+  unlockPaths?: Prisma.JsonWithAggregatesFilter<"Agent">
+  tells?: Prisma.JsonWithAggregatesFilter<"Agent">
+  counterpartSignalSpec?: Prisma.JsonWithAggregatesFilter<"Agent">
+  exitConditions?: Prisma.StringWithAggregatesFilter<"Agent"> | string
+  humanization?: Prisma.StringWithAggregatesFilter<"Agent"> | string
 }
 
 export type AgentCreateInput = {
@@ -257,8 +353,14 @@ export type AgentCreateInput = {
   name: string
   role: string
   personality: string
+  scene?: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel?: number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: string
+  humanization?: string
   rep: Prisma.RepCreateNestedOneWithoutAgentsInput
 }
 
@@ -268,8 +370,14 @@ export type AgentUncheckedCreateInput = {
   name: string
   role: string
   personality: string
+  scene?: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel?: number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: string
+  humanization?: string
 }
 
 export type AgentUpdateInput = {
@@ -277,8 +385,14 @@ export type AgentUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
   rep?: Prisma.RepUpdateOneRequiredWithoutAgentsNestedInput
 }
 
@@ -288,8 +402,14 @@ export type AgentUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AgentCreateManyInput = {
@@ -298,8 +418,14 @@ export type AgentCreateManyInput = {
   name: string
   role: string
   personality: string
+  scene?: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel?: number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: string
+  humanization?: string
 }
 
 export type AgentUpdateManyMutationInput = {
@@ -307,8 +433,14 @@ export type AgentUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AgentUncheckedUpdateManyInput = {
@@ -317,8 +449,14 @@ export type AgentUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AgentListRelationFilter = {
@@ -337,8 +475,18 @@ export type AgentCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
   personality?: Prisma.SortOrder
+  scene?: Prisma.SortOrder
   hiddenTruth?: Prisma.SortOrder
-  systemPromptTemplate?: Prisma.SortOrder
+  resistanceLevel?: Prisma.SortOrder
+  unlockPaths?: Prisma.SortOrder
+  tells?: Prisma.SortOrder
+  counterpartSignalSpec?: Prisma.SortOrder
+  exitConditions?: Prisma.SortOrder
+  humanization?: Prisma.SortOrder
+}
+
+export type AgentAvgOrderByAggregateInput = {
+  resistanceLevel?: Prisma.SortOrder
 }
 
 export type AgentMaxOrderByAggregateInput = {
@@ -347,8 +495,11 @@ export type AgentMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
   personality?: Prisma.SortOrder
+  scene?: Prisma.SortOrder
   hiddenTruth?: Prisma.SortOrder
-  systemPromptTemplate?: Prisma.SortOrder
+  resistanceLevel?: Prisma.SortOrder
+  exitConditions?: Prisma.SortOrder
+  humanization?: Prisma.SortOrder
 }
 
 export type AgentMinOrderByAggregateInput = {
@@ -357,8 +508,15 @@ export type AgentMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   role?: Prisma.SortOrder
   personality?: Prisma.SortOrder
+  scene?: Prisma.SortOrder
   hiddenTruth?: Prisma.SortOrder
-  systemPromptTemplate?: Prisma.SortOrder
+  resistanceLevel?: Prisma.SortOrder
+  exitConditions?: Prisma.SortOrder
+  humanization?: Prisma.SortOrder
+}
+
+export type AgentSumOrderByAggregateInput = {
+  resistanceLevel?: Prisma.SortOrder
 }
 
 export type AgentCreateNestedManyWithoutRepInput = {
@@ -408,8 +566,14 @@ export type AgentCreateWithoutRepInput = {
   name: string
   role: string
   personality: string
+  scene?: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel?: number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: string
+  humanization?: string
 }
 
 export type AgentUncheckedCreateWithoutRepInput = {
@@ -417,8 +581,14 @@ export type AgentUncheckedCreateWithoutRepInput = {
   name: string
   role: string
   personality: string
+  scene?: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel?: number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: string
+  humanization?: string
 }
 
 export type AgentCreateOrConnectWithoutRepInput = {
@@ -456,8 +626,14 @@ export type AgentScalarWhereInput = {
   name?: Prisma.StringFilter<"Agent"> | string
   role?: Prisma.StringFilter<"Agent"> | string
   personality?: Prisma.StringFilter<"Agent"> | string
+  scene?: Prisma.StringFilter<"Agent"> | string
   hiddenTruth?: Prisma.StringFilter<"Agent"> | string
-  systemPromptTemplate?: Prisma.StringFilter<"Agent"> | string
+  resistanceLevel?: Prisma.IntFilter<"Agent"> | number
+  unlockPaths?: Prisma.JsonFilter<"Agent">
+  tells?: Prisma.JsonFilter<"Agent">
+  counterpartSignalSpec?: Prisma.JsonFilter<"Agent">
+  exitConditions?: Prisma.StringFilter<"Agent"> | string
+  humanization?: Prisma.StringFilter<"Agent"> | string
 }
 
 export type AgentCreateManyRepInput = {
@@ -465,8 +641,14 @@ export type AgentCreateManyRepInput = {
   name: string
   role: string
   personality: string
+  scene?: string
   hiddenTruth: string
-  systemPromptTemplate: string
+  resistanceLevel?: number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: string
+  humanization?: string
 }
 
 export type AgentUpdateWithoutRepInput = {
@@ -474,8 +656,14 @@ export type AgentUpdateWithoutRepInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AgentUncheckedUpdateWithoutRepInput = {
@@ -483,8 +671,14 @@ export type AgentUncheckedUpdateWithoutRepInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AgentUncheckedUpdateManyWithoutRepInput = {
@@ -492,8 +686,14 @@ export type AgentUncheckedUpdateManyWithoutRepInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.StringFieldUpdateOperationsInput | string
   personality?: Prisma.StringFieldUpdateOperationsInput | string
+  scene?: Prisma.StringFieldUpdateOperationsInput | string
   hiddenTruth?: Prisma.StringFieldUpdateOperationsInput | string
-  systemPromptTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  resistanceLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  unlockPaths?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  tells?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  counterpartSignalSpec?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  exitConditions?: Prisma.StringFieldUpdateOperationsInput | string
+  humanization?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -504,8 +704,14 @@ export type AgentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name?: boolean
   role?: boolean
   personality?: boolean
+  scene?: boolean
   hiddenTruth?: boolean
-  systemPromptTemplate?: boolean
+  resistanceLevel?: boolean
+  unlockPaths?: boolean
+  tells?: boolean
+  counterpartSignalSpec?: boolean
+  exitConditions?: boolean
+  humanization?: boolean
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["agent"]>
 
@@ -515,8 +721,14 @@ export type AgentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   role?: boolean
   personality?: boolean
+  scene?: boolean
   hiddenTruth?: boolean
-  systemPromptTemplate?: boolean
+  resistanceLevel?: boolean
+  unlockPaths?: boolean
+  tells?: boolean
+  counterpartSignalSpec?: boolean
+  exitConditions?: boolean
+  humanization?: boolean
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["agent"]>
 
@@ -526,8 +738,14 @@ export type AgentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   role?: boolean
   personality?: boolean
+  scene?: boolean
   hiddenTruth?: boolean
-  systemPromptTemplate?: boolean
+  resistanceLevel?: boolean
+  unlockPaths?: boolean
+  tells?: boolean
+  counterpartSignalSpec?: boolean
+  exitConditions?: boolean
+  humanization?: boolean
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["agent"]>
 
@@ -537,11 +755,17 @@ export type AgentSelectScalar = {
   name?: boolean
   role?: boolean
   personality?: boolean
+  scene?: boolean
   hiddenTruth?: boolean
-  systemPromptTemplate?: boolean
+  resistanceLevel?: boolean
+  unlockPaths?: boolean
+  tells?: boolean
+  counterpartSignalSpec?: boolean
+  exitConditions?: boolean
+  humanization?: boolean
 }
 
-export type AgentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "repId" | "name" | "role" | "personality" | "hiddenTruth" | "systemPromptTemplate", ExtArgs["result"]["agent"]>
+export type AgentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "repId" | "name" | "role" | "personality" | "scene" | "hiddenTruth" | "resistanceLevel" | "unlockPaths" | "tells" | "counterpartSignalSpec" | "exitConditions" | "humanization", ExtArgs["result"]["agent"]>
 export type AgentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
 }
@@ -563,8 +787,14 @@ export type $AgentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     name: string
     role: string
     personality: string
+    scene: string
     hiddenTruth: string
-    systemPromptTemplate: string
+    resistanceLevel: number
+    unlockPaths: runtime.JsonValue
+    tells: runtime.JsonValue
+    counterpartSignalSpec: runtime.JsonValue
+    exitConditions: string
+    humanization: string
   }, ExtArgs["result"]["agent"]>
   composites: {}
 }
@@ -994,8 +1224,14 @@ export interface AgentFieldRefs {
   readonly name: Prisma.FieldRef<"Agent", 'String'>
   readonly role: Prisma.FieldRef<"Agent", 'String'>
   readonly personality: Prisma.FieldRef<"Agent", 'String'>
+  readonly scene: Prisma.FieldRef<"Agent", 'String'>
   readonly hiddenTruth: Prisma.FieldRef<"Agent", 'String'>
-  readonly systemPromptTemplate: Prisma.FieldRef<"Agent", 'String'>
+  readonly resistanceLevel: Prisma.FieldRef<"Agent", 'Int'>
+  readonly unlockPaths: Prisma.FieldRef<"Agent", 'Json'>
+  readonly tells: Prisma.FieldRef<"Agent", 'Json'>
+  readonly counterpartSignalSpec: Prisma.FieldRef<"Agent", 'Json'>
+  readonly exitConditions: Prisma.FieldRef<"Agent", 'String'>
+  readonly humanization: Prisma.FieldRef<"Agent", 'String'>
 }
     
 
