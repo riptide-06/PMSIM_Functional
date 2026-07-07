@@ -106,11 +106,21 @@ async function main() {
   }
   console.log(`✓ all ${feedback.criteria.length} citations verified verbatim`);
 
-  console.log(`\nOverall: ${attempt.overallScore}`);
+  // No numbers may appear in the score card (build plan §2.5, Gate 1).
+  const cardText = JSON.stringify(feedback);
+  const numberLeak = cardText.match(/\b\d{1,3}\s*\/\s*100\b|"score"\s*:\s*\d/);
+  if (numberLeak) fail(`score card leaked a number: ${numberLeak[0]}`);
+  console.log("✓ no numeric scores present in the score card");
+
+  console.log(`\nHeadline: ${feedback.headline}`);
+  console.log(`Style: ${feedback.styleLine}`);
+  console.log(
+    `Landed on ${feedback.counterpartName}: ${feedback.trajectory.label} (shutdown=${feedback.trajectory.shutdownDetected})`,
+  );
   for (const c of feedback.criteria) {
-    console.log(`  ${c.criterion}: ${c.score} — "${c.quote.slice(0, 60)}…"`);
+    console.log(`  ${c.criterion}: ${c.band} — "${c.quote.slice(0, 55)}…"`);
   }
-  console.log(`\nSummary: ${feedback.summary}`);
+  console.log(`\nFocus: ${feedback.focusLine}`);
   console.log("\n✅ E2E rep run passed");
 }
 

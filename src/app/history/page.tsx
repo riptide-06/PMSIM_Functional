@@ -24,12 +24,23 @@ export default async function HistoryPage({
         orderBy: { createdAt: "desc" },
         select: {
           id: true,
-          overallScore: true,
+          criterionBands: true,
           completedAt: true,
           rep: { select: { title: true, slug: true } },
         },
       })
     : [];
+
+  const BAND_DOT: Record<string, string> = {
+    Strong: "bg-pine",
+    Solid: "bg-pine/70",
+    Developing: "bg-amber",
+    "Needs reps": "bg-amber/70",
+  };
+  const bandsOf = (raw: unknown): { criterion: string; band: string }[] =>
+    Array.isArray(raw)
+      ? (raw as { criterion: string; band: string }[])
+      : [];
 
   return (
     <main className="mx-auto w-full max-w-2xl px-6 py-14 flex-1 rise-in">
@@ -83,9 +94,15 @@ export default async function HistoryPage({
                   })}
                 </p>
               </div>
-              <p className="shrink-0 font-display text-3xl text-pine-deep">
-                {Math.round(a.overallScore ?? 0)}
-              </p>
+              <div className="shrink-0 flex items-center gap-1.5" title="Bands earned">
+                {bandsOf(a.criterionBands).map((b, i) => (
+                  <span
+                    key={i}
+                    className={`h-2.5 w-2.5 rounded-full ${BAND_DOT[b.band] ?? "bg-line"}`}
+                    title={`${b.criterion}: ${b.band}`}
+                  />
+                ))}
+              </div>
             </div>
           ))}
         </div>

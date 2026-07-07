@@ -1,8 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createMagicLink } from "../auth";
-import { gradeAttempt, type ScoredGrade } from "../grader";
+import { gradeAttempt, type ScoreCard } from "../grader";
 import { generateAgentReply } from "../agent";
+import { parseAgentProfile } from "../agent-profile";
 import { parseRubric, parseTranscript, type TranscriptEntry } from "../transcript";
 import { ensureUserProcedure, publicProcedure, router, sessionProcedure } from "../trpc";
 import type { Context } from "../trpc";
@@ -14,8 +15,6 @@ function attemptView(attempt: {
   status: string;
   transcript: unknown;
   userTurns: number;
-  scores: unknown;
-  overallScore: number | null;
   feedback: unknown;
   completedAt: Date | null;
 }) {
@@ -24,42 +23,52 @@ function attemptView(attempt: {
     status: attempt.status,
     transcript: parseTranscript(attempt.transcript),
     userTurns: attempt.userTurns,
-    scores: attempt.scores,
-    overallScore: attempt.overallScore,
-    feedback: attempt.feedback as ScoredGrade | null,
+    // Grader v2: feedback is the no-numbers score card.
+    feedback: attempt.feedback as ScoreCard | null,
     completedAt: attempt.completedAt,
   };
+}
+
+interface GradableRep {
+  scenarioSetup: string;
+  objective: string;
+  userRole: string;
+  rubric: unknown;
+  goldExemplar: string;
+  turnBudget: number;
+  agents: Parameters<typeof parseAgentProfile>[0][];
 }
 
 /** Grade the attempt and persist results. Caller must have set status GRADING. */
 async function runGrading(
   ctx: Context,
   attemptId: string,
-  rep: {
-    scenarioSetup: string;
-    objective: string;
-    userRole: string;
-    rubric: unknown;
-    goldExemplar: string;
-  },
+  rep: GradableRep,
   transcript: TranscriptEntry[],
 ) {
   try {
+    const agentRow = rep.agents[0];
+    if (!agentRow) throw new Error("rep has no agent to grade against");
     const grade = await gradeAttempt({
       scenarioSetup: rep.scenarioSetup,
       objective: rep.objective,
       userRole: rep.userRole,
       rubric: parseRubric(rep.rubric),
       goldExemplar: rep.goldExemplar,
+      agent: parseAgentProfile(agentRow),
       transcript,
+      turnBudget: rep.turnBudget,
+      scope: attemptId,
     });
     return await ctx.prisma.repAttempt.update({
       where: { id: attemptId },
       data: {
         status: "COMPLETED",
-        scores: grade.criteria.map((c) => ({ criterion: c.criterion, score: c.score })),
-        overallScore: grade.overallScore,
-        feedback: JSON.parse(JSON.stringify(grade)),
+        feedback: JSON.parse(JSON.stringify(grade.scoreCard)),
+        styleProfile: JSON.parse(JSON.stringify(grade.styleProfile)),
+        trajectory: JSON.parse(JSON.stringify(grade.trajectory)),
+        criterionBands: JSON.parse(JSON.stringify(grade.criterionBands)),
+        internalScores: grade.internalScores,
         completedAt: new Date(),
       },
     });
@@ -257,7 +266,7 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         const attempt = await ctx.prisma.repAttempt.findUnique({
           where: { id: input.attemptId },
-          include: { rep: true },
+          include: { rep: { include: { agents: true } } },
         });
         if (!attempt || attempt.userId !== ctx.userId) {
           throw new TRPCError({ code: "NOT_FOUND" });
@@ -286,7 +295,7 @@ export const appRouter = router({
         orderBy: { createdAt: "desc" },
         select: {
           id: true,
-          overallScore: true,
+          criterionBands: true,
           createdAt: true,
           completedAt: true,
           rep: { select: { title: true, slug: true } },
