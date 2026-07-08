@@ -2,27 +2,60 @@
 
 # Build state (maintained per master build plan — update after every phase)
 
-## Verified current state (Phase 0, 2026-07-07)
-- Full scripted rep runs green end to end via `npx tsx scripts/e2e-rep.ts`
-  (requires dev server: `npm run dev -- -p 3001`; port 3000 is occupied on
-  this machine). Exercises: guest session creation, 6-turn loop, server-side
-  budget rejection, grading, verbatim-citation verification.
-- Deltas vs. the master plan's assumed state:
-  - Auth is guest-first (auto guest user + `sl_session` JWT cookie on first
-    mutation via `ensureUserProcedure`); email magic link is optional and
-    only for claiming history. Keep as is.
-  - No Redis anywhere in this repo. Nothing needs it.
-  - Amanda's v1 "disclosure ladder" prompt can jump two levels in one turn
-    (observed: level 0 → 2 on turn 2). Superseded by the Phase 1 resistance
-    model.
-- Schema today: User, MagicLinkToken, Rep, Agent, RepAttempt
-  (prisma/schema.prisma). One seeded rep `slipping-standup` + Amanda
-  (prisma/seed.ts).
+## Current phase: Gate 1 GREEN (Phase 1 complete). Next: Phase 2.
+See PHASE_REPORT_1.md for the full Phase 1 writeup and gate evidence.
 
-## Key paths
-- `src/server/llm.ts` — single LLM abstraction (tiers: agent | coach)
-- `src/server/agent.ts` — agent turn generation from Agent record
-- `src/server/grader.ts` — grading + server-side citation verification
-- `src/server/routers/_app.ts` — turn loop, budget enforcement, grading kick
-- `prisma/seed.ts` — reps + agents as seed data
-- `scripts/e2e-rep.ts` — scripted E2E smoke (costs real tokens)
+## Architecture (as of Phase 1)
+- **Single LLM abstraction** (`src/server/llm.ts`): `llm.complete` /
+  `completeStructured`, tiers `agent` (Haiku-class) and `coach`. Coach splits
+  by `LLM_COACH_MODE`: `dev` (Sonnet, all iteration) / `final` (Opus, default,
+  gate validation). Every call flows through the cost ledger.
+- **Cost governor** (`src/server/cost.ts`): per-call model/tokens/USD logging,
+  scoped ledger, per-run summaries, `--max-usd` enforcement in harnesses.
+- **Grading pipeline v2** (`src/server/grading/`): 4 passes —
+  style (agent) → outcome (coach + deterministic) → counterpart trajectory
+  (agent, observable-only) → competency (coach, banded/cited/style-matched).
+  `src/server/grader.ts` is the thin persistence-shaping layer producing the
+  no-numbers score card + background internal scores. Verbatim citations
+  verified server-side, retried once, then degraded (never fabricated).
+- **Characters are seed data** (`src/server/agent-profile.ts`,
+  `prisma/seed-data/`): resistance level, unlock paths (sensitivity 0-3),
+  tells, counterpart_signal_spec, exit conditions, humanization. One generic
+  engine (`src/server/agent.ts`) renders any profile. Adding a character = new
+  seed module registered in `prisma/seed-data/index.ts`; no engine code.
+- **Score card** (`src/components/score-card.tsx`): headline, style line,
+  "how it landed" trajectory, per-criterion bands, style-matched suggestions,
+  confidence flags, focus line. Zero numbers. Share OG card + history page:
+  bands only.
+- **Turn budget** enforced server-side in `attempt.sendTurn`
+  (`src/server/routers/_app.ts`); exhaustion auto-advances to grading.
+- Guest-first auth (`ensureUserProcedure`, `sl_session` JWT cookie).
+
+## Schema (Prisma 7, migration `grader_v2_resistance_model`)
+- `User`, `MagicLinkToken` — unchanged.
+- `Rep`: + `type` enum (`CONVERSATION` | `ARTIFACT`-reserved); `rubric` JSON
+  criteria now carry a `family` (discovery/listening/action/prioritization/
+  pressure_comm).
+- `Agent`: structured profile fields (personality, scene, hiddenTruth,
+  resistanceLevel, unlockPaths, tells, counterpartSignalSpec, exitConditions,
+  humanization). `systemPromptTemplate` removed.
+- `RepAttempt`: + `styleProfile`, `trajectory`, `criterionBands`,
+  `internalScores` (all JSON; internalScores is background-only, never
+  rendered). Legacy `scores`/`overallScore` retained but unused by the UI.
+
+## Commands
+- Dev: `npm run dev -- -p 3001` (port 3000 occupied on this machine).
+- Migrate: `npm run db:migrate` (interactive; feed `y` for destructive drops).
+- Seed: `npm run db:seed`.
+- Regenerate Prisma client after schema edits: `npx prisma generate`.
+- E2E smoke (needs running dev server, costs tokens): `npx tsx scripts/e2e-rep.ts`.
+- Calibration (dev): `LLM_COACH_MODE=dev npx tsx calibration/run.ts --max-usd 1.50`.
+- Calibration (final/prod validation): `npx tsx calibration/run.ts`.
+- Gate 1 original re-grade: `npx tsx calibration/gate1-original.ts`.
+
+## Key decisions
+- Calibration harness is the grader regression suite; iterate grader prompts
+  against it on dev, validate on final. Assertions are keyword proxies over
+  grader prose — broaden synonym lists rather than weaken intent.
+- Amanda's disclosure ladder is encoded in the generic engine and decoded by
+  the trajectory pass — the two are designed as a matched pair.
