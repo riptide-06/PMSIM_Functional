@@ -154,7 +154,9 @@ export const competencySchema = z.object({
   criteria: z.array(criterionResultSchema),
   headline: z
     .string()
-    .describe("One-sentence headline takeaway for the whole rep"),
+    .describe(
+      "ONE short, punchy sentence (max ~18 words) — the single takeaway of the whole rep. Not two sentences, no semicolons.",
+    ),
   styleLine: z
     .string()
     .describe(

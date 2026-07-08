@@ -40,6 +40,15 @@ export async function GET(
 
   const fb = attempt.feedback as unknown as ScoreCard;
 
+  // Keep the card headline short so it fits the fixed headline region (satori
+  // mis-measures a tall wrapping text node, so the region has an explicit
+  // height below and the text must not exceed ~2 lines). Prefer first sentence.
+  const firstSentence = fb.headline.split(/(?<=[.!?])\s+/)[0] ?? fb.headline;
+  const headline =
+    firstSentence.length > 90
+      ? firstSentence.slice(0, 87).trimEnd() + "…"
+      : firstSentence;
+
   return new ImageResponse(
     (
       <div
@@ -76,12 +85,24 @@ export async function GET(
             borderRadius: 28,
             border: `2px solid ${LINE}`,
             padding: 48,
-            gap: 28,
+            justifyContent: "space-between",
           }}
         >
-          {/* Headline takeaway */}
-          <div style={{ display: "flex", fontSize: 42, color: INK, fontWeight: 700, lineHeight: 1.2 }}>
-            {fb.headline}
+          {/* Headline takeaway — explicit height reserves space (satori mis-measures
+              a tall wrapping text node, so a marginBottom alone lets bands overlap). */}
+          <div
+            style={{
+              display: "flex",
+              height: 150,
+              alignItems: "flex-start",
+              fontSize: 38,
+              color: INK,
+              fontWeight: 700,
+              lineHeight: 1.25,
+              marginBottom: 24,
+            }}
+          >
+            {headline}
           </div>
 
           {/* Bands only — no numbers */}
