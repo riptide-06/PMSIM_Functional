@@ -125,6 +125,8 @@ export const AgentScalarFieldEnum = {
   resistanceLevel: 'resistanceLevel',
   unlockPaths: 'unlockPaths',
   tells: 'tells',
+  guardingTriggers: 'guardingTriggers',
+  guardedBehavior: 'guardedBehavior',
   counterpartSignalSpec: 'counterpartSignalSpec',
   exitConditions: 'exitConditions',
   humanization: 'humanization'

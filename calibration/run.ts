@@ -2,7 +2,6 @@ import "dotenv/config";
 import { gradeAttemptV2 } from "../src/server/grading/pipeline";
 import { atLeast, bandRank, type Band } from "../src/server/grading/types";
 import { ledger, estimateUsd } from "../src/server/cost";
-import { parseAgentProfile } from "../src/server/agent-profile";
 import { SLIPPING_STANDUP } from "../prisma/seed-data/slipping-standup";
 import type { RepSeed } from "../prisma/seed-data/types";
 import type { GradeV2 } from "../src/server/grading/types";
@@ -198,19 +197,7 @@ async function main() {
     }
 
     const rep = REP_FOR[t.id];
-    const agent = parseAgentProfile({
-      name: rep.agent.name,
-      role: rep.agent.role,
-      personality: rep.agent.personality,
-      scene: rep.agent.scene,
-      hiddenTruth: rep.agent.hiddenTruth,
-      resistanceLevel: rep.agent.resistanceLevel,
-      unlockPaths: rep.agent.unlockPaths,
-      tells: rep.agent.tells,
-      counterpartSignalSpec: rep.agent.counterpartSignalSpec,
-      exitConditions: rep.agent.exitConditions,
-      humanization: rep.agent.humanization,
-    });
+    const agent = rep.agent; // already a validated AgentProfile (seed typing)
 
     process.stdout.write(`▶ ${t.id} (${t.description})\n`);
     const before = ledger.totalUsd();

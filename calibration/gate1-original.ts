@@ -2,7 +2,6 @@ import "dotenv/config";
 import { gradeAttemptV2 } from "../src/server/grading/pipeline";
 import { atLeast } from "../src/server/grading/types";
 import { ledger } from "../src/server/cost";
-import { parseAgentProfile } from "../src/server/agent-profile";
 import { SLIPPING_STANDUP } from "../prisma/seed-data/slipping-standup";
 import { originalTranscript } from "./original-transcript";
 
@@ -22,19 +21,8 @@ function has(text: string, ...needles: string[]): boolean {
 async function main() {
   ledger.reset();
   const rep = SLIPPING_STANDUP;
-  const agent = parseAgentProfile({
-    name: rep.agent.name,
-    role: rep.agent.role,
-    personality: rep.agent.personality,
-    scene: rep.agent.scene,
-    hiddenTruth: rep.agent.hiddenTruth,
-    resistanceLevel: rep.agent.resistanceLevel,
-    unlockPaths: rep.agent.unlockPaths,
-    tells: rep.agent.tells,
-    counterpartSignalSpec: rep.agent.counterpartSignalSpec,
-    exitConditions: rep.agent.exitConditions,
-    humanization: rep.agent.humanization,
-  });
+  // rep.agent is already a validated AgentProfile (seed typing).
+  const agent = rep.agent;
 
   console.log(
     `Gate 1 — original transcript re-grade (coach mode=${process.env.LLM_COACH_MODE || "final"})\n`,

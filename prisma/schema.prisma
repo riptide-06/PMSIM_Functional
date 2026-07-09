@@ -68,6 +68,11 @@ model Agent {
   unlockPaths     Json @default("[]")
   // observable tells while guarded, e.g. ["scope-minimizing", "date-shaped non-answers"]
   tells           Json @default("[]")
+  // what pushes THIS character back down the ladder / into resistance
+  // (character-specific: directness guards Amanda but wins Priya)
+  guardingTriggers Json   @default("[]")
+  // what this character observably does when a guarding trigger hits
+  guardedBehavior  String @default("")
   // what opening up vs shutting down OBSERVABLY looks like for this character;
   // drives the counterpart-trajectory grading pass.
   // { measures: string, openingUp: string[], shuttingDown: string[], exitStateSpec: string }

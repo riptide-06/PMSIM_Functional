@@ -42,6 +42,18 @@ export const agentProfileSchema = z.object({
   resistanceLevel: z.number().int().min(1).max(3),
   unlockPaths: z.array(unlockPathSchema),
   tells: z.array(z.string()),
+  /**
+   * What pushes THIS character back DOWN the ladder / into their resistance
+   * mode. Character-specific: blunt directness guards Amanda but WINS Priya,
+   * so this must be data, not engine logic (build plan §2.3/§3.5).
+   */
+  guardingTriggers: z.array(z.string()),
+  /**
+   * What this character observably does when a guarding trigger hits — their
+   * shutdown/resistance behavior (Amanda: cheerful surface compliance;
+   * Marcus: "all good, I've got it" deflection; Priya: escalates pressure).
+   */
+  guardedBehavior: z.string(),
   counterpartSignalSpec: counterpartSignalSpecSchema,
   exitConditions: z.string(),
   humanization: z.string(),
@@ -61,6 +73,8 @@ export function parseAgentProfile(row: {
   resistanceLevel: number;
   unlockPaths: unknown;
   tells: unknown;
+  guardingTriggers: unknown;
+  guardedBehavior: string;
   counterpartSignalSpec: unknown;
   exitConditions: string;
   humanization: string;
@@ -69,6 +83,7 @@ export function parseAgentProfile(row: {
     ...row,
     unlockPaths: row.unlockPaths ?? [],
     tells: row.tells ?? [],
+    guardingTriggers: row.guardingTriggers ?? [],
     counterpartSignalSpec: row.counterpartSignalSpec ?? {},
   });
 }

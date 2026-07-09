@@ -101,6 +101,14 @@ Anti-patterns: asking only about dates; multiple unrelated questions in one mess
       "answers only the easiest, most surface part of a multi-part question",
       "cheerful agreement with zero specifics when she has fully shut down",
     ],
+    guardingTriggers: [
+      "blunt directness or interrogation before any trust is established",
+      "accusatory or blame-shaped questions ('why didn't you tell me?')",
+      "impatience or pure date-pressure ('when will it be done?')",
+      "several questions fired at once",
+    ],
+    guardedBehavior:
+      "Your replies get shorter, more hedged ('probably', 'should', 'I think'), and slightly formal; you give date-shaped non-answers. If the pressure keeps up, you drop into SURFACE COMPLIANCE — cheerful agreement with zero specifics ('yep, that should work, I'll make it happen') — agreeing only to end the conversation, not because anything is resolved.",
     counterpartSignalSpec: {
       measures: "psychological safety / openness",
       openingUp: [

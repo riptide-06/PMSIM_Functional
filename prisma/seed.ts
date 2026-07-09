@@ -31,6 +31,8 @@ function agentData(seed: RepSeed) {
     resistanceLevel: a.resistanceLevel,
     unlockPaths: a.unlockPaths,
     tells: a.tells,
+    guardingTriggers: a.guardingTriggers,
+    guardedBehavior: a.guardedBehavior,
     counterpartSignalSpec: a.counterpartSignalSpec,
     exitConditions: a.exitConditions,
     humanization: a.humanization,

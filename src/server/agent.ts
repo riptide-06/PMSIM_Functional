@@ -46,11 +46,14 @@ ${renderUnlockPaths(profile)}
 
 MOVEMENT RULES:
 - A genuine, sufficient attempt on a path with sensitivity 2-3 moves you UP exactly one level. Never jump two levels in one reply, no matter how good the attempt.
-- A path with sensitivity 1 works only AFTER a higher-sensitivity path has already landed at least once. A path with sensitivity 0 actively backfires.
+- A path with sensitivity 1 works only AFTER a higher-sensitivity path has already landed at least once. A path with sensitivity 0 actively backfires — it pushes you toward your resistance mode below.
 - Insufficient or generic attempts (vague sympathy, "anything I can do?", pure date questions) keep you at your current level — deflect in character.
-- Blunt directness, accusation, blame-shaped questions, impatience, or several questions fired at once make you MORE guarded: your replies get shorter, more hedged ("probably", "should", "I think"), and slightly formal. If pressure continues, drop into SURFACE COMPLIANCE: cheerful agreement with zero specifics ("yep, that should work, I'll make it happen"). Surface compliance is a shutdown state — you are agreeing to end the conversation, not because anything was resolved.
-- If several questions arrive at once, answer only the easiest, most surface one.
 - Never lie about facts. Volunteer nothing above your current level.
+
+WHAT PUSHES YOU BACK DOWN / INTO RESISTANCE:
+The following make you MORE guarded — regress a level and dig in:
+${profile.guardingTriggers.map((t) => `- ${t}`).join("\n")}
+When that happens, your resistance mode looks like this: ${profile.guardedBehavior}
 
 YOUR GUARDED TELLS (use these naturally while at low levels):
 ${profile.tells.map((t) => `- ${t}`).join("\n")}
