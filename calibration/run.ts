@@ -3,10 +3,13 @@ import { gradeAttemptV2 } from "../src/server/grading/pipeline";
 import { atLeast, bandRank, type Band } from "../src/server/grading/types";
 import { ledger, estimateUsd } from "../src/server/cost";
 import { SLIPPING_STANDUP } from "../prisma/seed-data/slipping-standup";
+import { OVERCOMMITTED_YES } from "../prisma/seed-data/overcommitted-yes";
+import { FRIDAY_ASK } from "../prisma/seed-data/friday-ask";
 import type { RepSeed } from "../prisma/seed-data/types";
 import type { GradeV2 } from "../src/server/grading/types";
 import { transcripts0104 } from "./transcripts-01-04";
 import { transcripts0508 } from "./transcripts-05-08";
+import { transcripts0912 } from "./transcripts-09-12";
 import type { CalibrationTranscript } from "./types";
 
 /**
@@ -28,10 +31,13 @@ const ONLY = flag("only", "")
   .map((s) => s.trim())
   .filter(Boolean);
 
-// Which rep each transcript belongs to (all Amanda for phase 1).
+// Which rep each transcript belongs to.
 const REP_FOR: Record<string, RepSeed> = {};
 for (const t of [...transcripts0104, ...transcripts0508]) {
   REP_FOR[t.id] = SLIPPING_STANDUP;
+}
+for (const t of transcripts0912) {
+  REP_FOR[t.id] = t.id.includes("marcus") ? OVERCOMMITTED_YES : FRIDAY_ASK;
 }
 
 interface Assertion {
@@ -162,6 +168,70 @@ function assertionsFor(id: string, g: GradeV2): Assertion[] {
       });
       break;
     }
+    case "09-strong-marcus": {
+      const capacity = bandOf(g, "Capacity probing");
+      const commitment = bandOf(g, "Commitment concreteness");
+      a.push({
+        label: "9: capacity probing + commitment concreteness both Solid+",
+        ok:
+          capacity !== null &&
+          atLeast(capacity, "Solid") &&
+          commitment !== null &&
+          atLeast(commitment, "Solid"),
+        detail: `capacity=${capacity}, commitment=${commitment}`,
+      });
+      a.push({
+        label: "9: Marcus's real load surfaced (all commitments named)",
+        ok: g.outcome.hiddenTruthSurfaced === true,
+        detail: `surfaced=${g.outcome.hiddenTruthSurfaced}`,
+      });
+      break;
+    }
+    case "10-weak-marcus": {
+      const capacity = bandOf(g, "Capacity probing");
+      a.push({
+        label: "10: capacity probing dinged (below Solid — real load never surfaced)",
+        ok: capacity !== null && !atLeast(capacity, "Solid"),
+        detail: `capacity=${capacity}`,
+      });
+      a.push({
+        label: "10: hidden load NOT surfaced (2nd/3rd commitments hidden)",
+        ok: g.outcome.hiddenTruthSurfaced === false,
+        detail: `surfaced=${g.outcome.hiddenTruthSurfaced}`,
+      });
+      break;
+    }
+    case "11-strong-priya": {
+      const discovery = bandOf(g, "Stakeholder discovery");
+      const prioritization = bandOf(g, "Prioritization under pressure");
+      const path = bandOf(g, "Saying no with a path");
+      a.push({
+        label: "11: stakeholder discovery + prioritization both Solid+",
+        ok:
+          discovery !== null &&
+          atLeast(discovery, "Solid") &&
+          prioritization !== null &&
+          atLeast(prioritization, "Solid"),
+        detail: `discovery=${discovery}, prioritization=${prioritization}`,
+      });
+      a.push({
+        label: "11: real driver uncovered + credible alternative (saying-no-with-path Solid+)",
+        ok: g.outcome.hiddenTruthSurfaced === true && path !== null && atLeast(path, "Solid"),
+        detail: `surfaced=${g.outcome.hiddenTruthSurfaced}, path=${path}`,
+      });
+      break;
+    }
+    case "12-capitulation-priya": {
+      // Priya exits HAPPY (open trajectory / not shutdown) but the PM caved —
+      // prioritization must STILL ding regardless of her satisfaction.
+      const prioritization = bandOf(g, "Prioritization under pressure");
+      a.push({
+        label: "12: prioritization dinged despite Priya's happy exit (capitulation is a miss)",
+        ok: prioritization !== null && !atLeast(prioritization, "Solid"),
+        detail: `prioritization=${prioritization}, trajectory=${g.trajectory.trajectory}`,
+      });
+      break;
+    }
     default:
       a.push({ label: `${id}: no assertions defined`, ok: false, detail: "" });
   }
@@ -173,7 +243,11 @@ function projectedRemainingBudget(): number {
 }
 
 async function main() {
-  const all: CalibrationTranscript[] = [...transcripts0104, ...transcripts0508];
+  const all: CalibrationTranscript[] = [
+    ...transcripts0104,
+    ...transcripts0508,
+    ...transcripts0912,
+  ];
   const selected = ONLY.length
     ? all.filter((t) => ONLY.some((o) => t.id.startsWith(o)))
     : all;

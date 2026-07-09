@@ -29,3 +29,12 @@ export const amanda = (turn: number, content: string): TranscriptEntry => ({
   content,
   turn,
 });
+
+/** Generic counterpart line for non-Amanda reps. The grader renders the
+ *  counterpart label from the agent profile, so the name here is cosmetic. */
+export const reply = (turn: number, content: string): TranscriptEntry => ({
+  role: "agent",
+  name: "Counterpart",
+  content,
+  turn,
+});
