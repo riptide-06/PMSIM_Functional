@@ -2,6 +2,7 @@ import "dotenv/config";
 import { gradeAttemptV2 } from "../src/server/grading/pipeline";
 import { atLeast, bandRank, type Band } from "../src/server/grading/types";
 import { ledger, estimateUsd } from "../src/server/cost";
+import { mapLimit } from "../src/server/concurrency";
 import { SLIPPING_STANDUP } from "../prisma/seed-data/slipping-standup";
 import { OVERCOMMITTED_YES } from "../prisma/seed-data/overcommitted-yes";
 import { FRIDAY_ASK } from "../prisma/seed-data/friday-ask";
@@ -26,6 +27,7 @@ function flag(name: string, fallback: string): string {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }
 const MAX_USD = parseFloat(flag("max-usd", "1.50"));
+const CONCURRENCY = parseInt(flag("concurrency", "5"), 10);
 const ONLY = flag("only", "")
   .split(",")
   .map((s) => s.trim())
@@ -238,10 +240,6 @@ function assertionsFor(id: string, g: GradeV2): Assertion[] {
   return a;
 }
 
-function projectedRemainingBudget(): number {
-  return MAX_USD - ledger.totalUsd();
-}
-
 async function main() {
   const all: CalibrationTranscript[] = [
     ...transcripts0104,
@@ -256,24 +254,21 @@ async function main() {
     `Calibration harness — ${selected.length} transcripts, coach mode=${process.env.LLM_COACH_MODE || "final"}, cap $${MAX_USD.toFixed(2)}\n`,
   );
 
+  // Pre-flight: a full 4-pass grade is ~$0.05-0.12; abort if the whole batch
+  // could blow the cap. (Concurrency means we can't guard between grades.)
+  const estMax = selected.length * 0.15;
+  if (estMax > MAX_USD) {
+    console.error(
+      `⛔ Projected worst-case $${estMax.toFixed(2)} exceeds cap $${MAX_USD.toFixed(2)}. Raise --max-usd or use --only.`,
+    );
+    process.exit(2);
+  }
+
   ledger.reset();
-  const results: { id: string; assertions: Assertion[] }[] = [];
 
-  for (const t of selected) {
-    // Rough pre-flight cost guard: a full 4-pass grade is well under $0.20 on
-    // dev models; abort before starting one if we're already near the cap.
-    if (projectedRemainingBudget() < 0.2) {
-      console.error(
-        `\n⛔ Spend cap: $${ledger.totalUsd().toFixed(4)} spent, <$0.20 headroom under $${MAX_USD} cap. Stopping before "${t.id}".`,
-      );
-      ledger.printSummary("Calibration (aborted)");
-      process.exit(2);
-    }
-
+  // Grade all transcripts concurrently (capped) — the passes are API-bound.
+  const graded = await mapLimit(selected, CONCURRENCY, async (t) => {
     const rep = REP_FOR[t.id];
-    const agent = rep.agent; // already a validated AgentProfile (seed typing)
-
-    process.stdout.write(`▶ ${t.id} (${t.description})\n`);
     const before = ledger.totalUsd();
     const grade = await gradeAttemptV2({
       scenarioSetup: rep.scenarioSetup,
@@ -281,16 +276,19 @@ async function main() {
       userRole: rep.userRole,
       rubric: rep.rubric,
       goldExemplar: rep.goldExemplar,
-      agent,
+      agent: rep.agent,
       transcript: t.transcript,
       turnBudget: rep.turnBudget,
       scope: t.id,
     });
-    const cost = ledger.totalUsd() - before;
+    return { t, grade, cost: ledger.totalUsd() - before };
+  });
 
+  const results: { id: string; assertions: Assertion[] }[] = [];
+  for (const { t, grade, cost } of graded) {
     const assertions = assertionsFor(t.id, grade);
     results.push({ id: t.id, assertions });
-
+    console.log(`▶ ${t.id} (${t.description})`);
     console.log(
       `   style: ${grade.style.label} | bands: ${grade.competency.criteria
         .map((c) => c.band[0])
