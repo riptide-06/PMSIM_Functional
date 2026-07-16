@@ -13,8 +13,11 @@ model User {
   isGuest   Boolean  @default(true)
   createdAt DateTime @default(now())
 
-  attempts   RepAttempt[]
-  magicLinks MagicLinkToken[]
+  attempts    RepAttempt[]
+  magicLinks  MagicLinkToken[]
+  assessments Assessment[]
+  outcomes    Outcome[]
+  profile     UserProfile?
 }
 
 model MagicLinkToken {
@@ -112,8 +115,88 @@ model RepAttempt {
   createdAt    DateTime      @default(now())
   completedAt  DateTime?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  rep  Rep  @relation(fields: [repId], references: [id], onDelete: Cascade)
+  // When set, this attempt is part of a placement assessment (no instant
+  // score card is shown mid-assessment). Null = standalone practice rep.
+  assessmentId String?
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rep        Rep         @relation(fields: [repId], references: [id], onDelete: Cascade)
+  assessment Assessment? @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
 
   @@index([userId, createdAt])
+  @@index([assessmentId])
+}
+
+// The Placement Assessment (build plan §4.1): three reps in a fixed order
+// (Amanda -> Marcus -> Priya), no grades shown mid-flow, revealed at the end.
+enum AssessmentStatus {
+  IN_PROGRESS
+  COMPLETED
+  EXPIRED
+}
+
+model Assessment {
+  id         String           @id @default(cuid())
+  userId     String
+  status     AssessmentStatus @default(IN_PROGRESS)
+  // Ordered slugs of the reps in this assessment (fixed sequence).
+  repSlugs   Json             @default("[]")
+  // The generated PM profile (style fingerprint, competency matrix,
+  // counterpart read, focus plan). Populated on completion.
+  profile    Json?
+  expiresAt  DateTime // assessments expire after 7 days (build plan §4.1)
+  createdAt  DateTime         @default(now())
+  completedAt DateTime?
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempts RepAttempt[]
+
+  @@index([userId, createdAt])
+}
+
+// Running aggregate updated on EVERY completed attempt, not only assessments
+// (build plan §4.3). Feeds progress trends and the assessment profile.
+model UserProfile {
+  userId              String   @id
+  // aggregate of style passes: { warmth, structure, dominant label, samples }
+  styleAggregate      Json     @default("{}")
+  // aggregate bands rolled up by family: { discovery: {...}, listening: {...}, … }
+  competencyAggregate Json     @default("{}")
+  attemptsGraded      Int      @default(0)
+  updatedAt           DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Seed of the score-to-offer flywheel (build plan §4.3). Capture starts now.
+enum OutcomeKind {
+  INTERVIEW_SCHEDULED
+  OFFER
+  REJECTION
+}
+
+model Outcome {
+  id         String      @id @default(cuid())
+  userId     String
+  kind       OutcomeKind
+  companyTag String? // optional
+  notes      String?
+  createdAt  DateTime    @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// Product telemetry (build plan §4.3): rep_started, rep_completed,
+// score_shared, assessment_started, assessment_completed, outcome_reported.
+model TelemetryEvent {
+  id        String   @id @default(cuid())
+  name      String
+  userId    String?
+  props     Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([name, createdAt])
+  @@index([userId])
 }

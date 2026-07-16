@@ -7,6 +7,13 @@ import { parseAgentProfile } from "../agent-profile";
 import { parseRubric, parseTranscript, type TranscriptEntry } from "../transcript";
 import { ensureUserProcedure, publicProcedure, router, sessionProcedure } from "../trpc";
 import type { Context } from "../trpc";
+import { logEvent } from "../telemetry";
+import {
+  ASSESSMENT_REP_SLUGS,
+  ASSESSMENT_TTL_DAYS,
+  maybeCompleteAssessment,
+  updateUserProfile,
+} from "../assessment";
 
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -60,7 +67,7 @@ async function runGrading(
       turnBudget: rep.turnBudget,
       scope: attemptId,
     });
-    return await ctx.prisma.repAttempt.update({
+    const updated = await ctx.prisma.repAttempt.update({
       where: { id: attemptId },
       data: {
         status: "COMPLETED",
@@ -72,6 +79,22 @@ async function runGrading(
         completedAt: new Date(),
       },
     });
+
+    logEvent("rep_completed", updated.userId, {
+      repId: updated.repId,
+      attemptId,
+      assessmentId: updated.assessmentId,
+    });
+    // Post-grade aggregation is best-effort — never fail a graded rep on it.
+    try {
+      await updateUserProfile(updated.userId);
+      if (updated.assessmentId) {
+        await maybeCompleteAssessment(updated.assessmentId);
+      }
+    } catch (aggErr) {
+      console.error("[assessment] post-grade aggregation failed:", aggErr);
+    }
+    return updated;
   } catch (err) {
     // Grading failed — put the attempt back so the user can retry.
     await ctx.prisma.repAttempt.update({
@@ -149,20 +172,56 @@ export const appRouter = router({
 
   attempt: router({
     start: ensureUserProcedure
-      .input(z.object({ repId: z.string() }))
+      .input(
+        z.object({
+          repId: z.string(),
+          // When present, this attempt is part of a placement assessment.
+          assessmentId: z.string().optional(),
+        }),
+      )
       .mutation(async ({ ctx, input }) => {
         const rep = await ctx.prisma.rep.findUnique({ where: { id: input.repId } });
         if (!rep) throw new TRPCError({ code: "NOT_FOUND" });
 
+        // If tied to an assessment, verify it's the caller's and still active.
+        if (input.assessmentId) {
+          const assessment = await ctx.prisma.assessment.findUnique({
+            where: { id: input.assessmentId },
+            select: { userId: true, status: true, expiresAt: true },
+          });
+          if (
+            !assessment ||
+            assessment.userId !== ctx.userId ||
+            assessment.status !== "IN_PROGRESS" ||
+            assessment.expiresAt < new Date()
+          ) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "Assessment not active" });
+          }
+        }
+
         // Resume an in-flight attempt instead of stacking new ones.
         const existing = await ctx.prisma.repAttempt.findFirst({
-          where: { userId: ctx.userId, repId: rep.id, status: "IN_PROGRESS" },
+          where: {
+            userId: ctx.userId,
+            repId: rep.id,
+            status: "IN_PROGRESS",
+            assessmentId: input.assessmentId ?? null,
+          },
           orderBy: { createdAt: "desc" },
         });
         if (existing) return attemptView(existing);
 
         const attempt = await ctx.prisma.repAttempt.create({
-          data: { userId: ctx.userId, repId: rep.id },
+          data: {
+            userId: ctx.userId,
+            repId: rep.id,
+            assessmentId: input.assessmentId,
+          },
+        });
+        logEvent("rep_started", ctx.userId, {
+          repId: rep.id,
+          attemptId: attempt.id,
+          assessmentId: input.assessmentId,
         });
         return attemptView(attempt);
       }),
@@ -302,7 +361,130 @@ export const appRouter = router({
         },
       }),
     ),
+
+    /** Log a share event (build plan §4.3 telemetry). */
+    logShare: sessionProcedure
+      .input(z.object({ attemptId: z.string() }))
+      .mutation(({ ctx, input }) => {
+        logEvent("score_shared", ctx.userId, { attemptId: input.attemptId });
+        return { ok: true };
+      }),
+  }),
+
+  assessment: router({
+    /** Start a new placement assessment, or resume an active non-expired one. */
+    startOrResume: ensureUserProcedure.mutation(async ({ ctx }) => {
+      // Expire any stale in-progress assessments first.
+      await ctx.prisma.assessment.updateMany({
+        where: {
+          userId: ctx.userId,
+          status: "IN_PROGRESS",
+          expiresAt: { lt: new Date() },
+        },
+        data: { status: "EXPIRED" },
+      });
+
+      const active = await ctx.prisma.assessment.findFirst({
+        where: { userId: ctx.userId, status: "IN_PROGRESS" },
+        orderBy: { createdAt: "desc" },
+      });
+      if (active) return assessmentView(ctx, active.id);
+
+      const expiresAt = new Date(
+        Date.now() + ASSESSMENT_TTL_DAYS * 24 * 60 * 60 * 1000,
+      );
+      const created = await ctx.prisma.assessment.create({
+        data: {
+          userId: ctx.userId,
+          repSlugs: [...ASSESSMENT_REP_SLUGS],
+          expiresAt,
+        },
+      });
+      logEvent("assessment_started", ctx.userId, { assessmentId: created.id });
+      return assessmentView(ctx, created.id);
+    }),
+
+    /** Full assessment state: steps, current step, and profile once complete. */
+    get: sessionProcedure
+      .input(z.object({ assessmentId: z.string() }))
+      .query(({ ctx, input }) => assessmentView(ctx, input.assessmentId)),
+  }),
+
+  outcome: router({
+    /** Report a real-world outcome — seed of the score-to-offer flywheel. */
+    report: ensureUserProcedure
+      .input(
+        z.object({
+          kind: z.enum(["INTERVIEW_SCHEDULED", "OFFER", "REJECTION"]),
+          companyTag: z.string().max(120).optional(),
+          notes: z.string().max(2000).optional(),
+        }),
+      )
+      .mutation(async ({ ctx, input }) => {
+        const outcome = await ctx.prisma.outcome.create({
+          data: {
+            userId: ctx.userId,
+            kind: input.kind,
+            companyTag: input.companyTag,
+            notes: input.notes,
+          },
+        });
+        logEvent("outcome_reported", ctx.userId, { kind: input.kind });
+        return { id: outcome.id };
+      }),
   }),
 });
+
+/** Assemble the client-facing assessment state (steps + current step + profile). */
+async function assessmentView(ctx: Context, assessmentId: string) {
+  const assessment = await ctx.prisma.assessment.findUnique({
+    where: { id: assessmentId },
+    include: {
+      attempts: {
+        select: { id: true, status: true, repId: true },
+        orderBy: { createdAt: "desc" },
+      },
+    },
+  });
+  if (!assessment || assessment.userId !== ctx.userId) {
+    throw new TRPCError({ code: "NOT_FOUND" });
+  }
+
+  const slugs = z.array(z.string()).catch([]).parse(assessment.repSlugs);
+  const reps = await ctx.prisma.rep.findMany({
+    where: { slug: { in: slugs } },
+    select: { id: true, slug: true, title: true, agents: { select: { name: true } } },
+  });
+  const repBySlug = new Map(reps.map((r) => [r.slug, r]));
+
+  const steps = slugs.map((slug) => {
+    const rep = repBySlug.get(slug);
+    const attempt = rep
+      ? assessment.attempts.find((a) => a.repId === rep.id)
+      : undefined;
+    return {
+      slug,
+      title: rep?.title ?? slug,
+      agentName: rep?.agents[0]?.name ?? "",
+      repId: rep?.id ?? null,
+      attemptId: attempt?.id ?? null,
+      completed: attempt?.status === "COMPLETED",
+      inProgress: attempt?.status === "IN_PROGRESS" || attempt?.status === "GRADING",
+    };
+  });
+
+  // The current step is the first not-yet-completed rep in the fixed sequence.
+  const currentStepIndex = steps.findIndex((s) => !s.completed);
+
+  return {
+    id: assessment.id,
+    status: assessment.status,
+    expiresAt: assessment.expiresAt,
+    steps,
+    currentStepIndex, // -1 when all complete
+    total: steps.length,
+    profile: assessment.profile,
+  };
+}
 
 export type AppRouter = typeof appRouter;

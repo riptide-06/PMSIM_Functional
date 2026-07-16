@@ -24,3 +24,21 @@ export const AttemptStatus = {
 } as const
 
 export type AttemptStatus = (typeof AttemptStatus)[keyof typeof AttemptStatus]
+
+
+export const AssessmentStatus = {
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type AssessmentStatus = (typeof AssessmentStatus)[keyof typeof AssessmentStatus]
+
+
+export const OutcomeKind = {
+  INTERVIEW_SCHEDULED: 'INTERVIEW_SCHEDULED',
+  OFFER: 'OFFER',
+  REJECTION: 'REJECTION'
+} as const
+
+export type OutcomeKind = (typeof OutcomeKind)[keyof typeof OutcomeKind]

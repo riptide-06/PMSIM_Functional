@@ -45,6 +45,7 @@ export type RepAttemptMinAggregateOutputType = {
   overallScore: number | null
   createdAt: Date | null
   completedAt: Date | null
+  assessmentId: string | null
 }
 
 export type RepAttemptMaxAggregateOutputType = {
@@ -56,6 +57,7 @@ export type RepAttemptMaxAggregateOutputType = {
   overallScore: number | null
   createdAt: Date | null
   completedAt: Date | null
+  assessmentId: string | null
 }
 
 export type RepAttemptCountAggregateOutputType = {
@@ -74,6 +76,7 @@ export type RepAttemptCountAggregateOutputType = {
   internalScores: number
   createdAt: number
   completedAt: number
+  assessmentId: number
   _all: number
 }
 
@@ -97,6 +100,7 @@ export type RepAttemptMinAggregateInputType = {
   overallScore?: true
   createdAt?: true
   completedAt?: true
+  assessmentId?: true
 }
 
 export type RepAttemptMaxAggregateInputType = {
@@ -108,6 +112,7 @@ export type RepAttemptMaxAggregateInputType = {
   overallScore?: true
   createdAt?: true
   completedAt?: true
+  assessmentId?: true
 }
 
 export type RepAttemptCountAggregateInputType = {
@@ -126,6 +131,7 @@ export type RepAttemptCountAggregateInputType = {
   internalScores?: true
   createdAt?: true
   completedAt?: true
+  assessmentId?: true
   _all?: true
 }
 
@@ -231,6 +237,7 @@ export type RepAttemptGroupByOutputType = {
   internalScores: runtime.JsonValue | null
   createdAt: Date
   completedAt: Date | null
+  assessmentId: string | null
   _count: RepAttemptCountAggregateOutputType | null
   _avg: RepAttemptAvgAggregateOutputType | null
   _sum: RepAttemptSumAggregateOutputType | null
@@ -272,8 +279,10 @@ export type RepAttemptWhereInput = {
   internalScores?: Prisma.JsonNullableFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"RepAttempt"> | Date | string | null
+  assessmentId?: Prisma.StringNullableFilter<"RepAttempt"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   rep?: Prisma.XOR<Prisma.RepScalarRelationFilter, Prisma.RepWhereInput>
+  assessment?: Prisma.XOR<Prisma.AssessmentNullableScalarRelationFilter, Prisma.AssessmentWhereInput> | null
 }
 
 export type RepAttemptOrderByWithRelationInput = {
@@ -292,8 +301,10 @@ export type RepAttemptOrderByWithRelationInput = {
   internalScores?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  assessmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   rep?: Prisma.RepOrderByWithRelationInput
+  assessment?: Prisma.AssessmentOrderByWithRelationInput
 }
 
 export type RepAttemptWhereUniqueInput = Prisma.AtLeast<{
@@ -315,8 +326,10 @@ export type RepAttemptWhereUniqueInput = Prisma.AtLeast<{
   internalScores?: Prisma.JsonNullableFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"RepAttempt"> | Date | string | null
+  assessmentId?: Prisma.StringNullableFilter<"RepAttempt"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   rep?: Prisma.XOR<Prisma.RepScalarRelationFilter, Prisma.RepWhereInput>
+  assessment?: Prisma.XOR<Prisma.AssessmentNullableScalarRelationFilter, Prisma.AssessmentWhereInput> | null
 }, "id">
 
 export type RepAttemptOrderByWithAggregationInput = {
@@ -335,6 +348,7 @@ export type RepAttemptOrderByWithAggregationInput = {
   internalScores?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  assessmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.RepAttemptCountOrderByAggregateInput
   _avg?: Prisma.RepAttemptAvgOrderByAggregateInput
   _max?: Prisma.RepAttemptMaxOrderByAggregateInput
@@ -361,6 +375,7 @@ export type RepAttemptScalarWhereWithAggregatesInput = {
   internalScores?: Prisma.JsonNullableWithAggregatesFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RepAttempt"> | Date | string | null
+  assessmentId?: Prisma.StringNullableWithAggregatesFilter<"RepAttempt"> | string | null
 }
 
 export type RepAttemptCreateInput = {
@@ -379,6 +394,7 @@ export type RepAttemptCreateInput = {
   completedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutAttemptsInput
   rep: Prisma.RepCreateNestedOneWithoutAttemptsInput
+  assessment?: Prisma.AssessmentCreateNestedOneWithoutAttemptsInput
 }
 
 export type RepAttemptUncheckedCreateInput = {
@@ -397,6 +413,7 @@ export type RepAttemptUncheckedCreateInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
+  assessmentId?: string | null
 }
 
 export type RepAttemptUpdateInput = {
@@ -415,6 +432,7 @@ export type RepAttemptUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
   rep?: Prisma.RepUpdateOneRequiredWithoutAttemptsNestedInput
+  assessment?: Prisma.AssessmentUpdateOneWithoutAttemptsNestedInput
 }
 
 export type RepAttemptUncheckedUpdateInput = {
@@ -433,6 +451,7 @@ export type RepAttemptUncheckedUpdateInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assessmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RepAttemptCreateManyInput = {
@@ -451,6 +470,7 @@ export type RepAttemptCreateManyInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
+  assessmentId?: string | null
 }
 
 export type RepAttemptUpdateManyMutationInput = {
@@ -485,6 +505,7 @@ export type RepAttemptUncheckedUpdateManyInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assessmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RepAttemptListRelationFilter = {
@@ -513,6 +534,7 @@ export type RepAttemptCountOrderByAggregateInput = {
   internalScores?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  assessmentId?: Prisma.SortOrder
 }
 
 export type RepAttemptAvgOrderByAggregateInput = {
@@ -529,6 +551,7 @@ export type RepAttemptMaxOrderByAggregateInput = {
   overallScore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  assessmentId?: Prisma.SortOrder
 }
 
 export type RepAttemptMinOrderByAggregateInput = {
@@ -540,6 +563,7 @@ export type RepAttemptMinOrderByAggregateInput = {
   overallScore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  assessmentId?: Prisma.SortOrder
 }
 
 export type RepAttemptSumOrderByAggregateInput = {
@@ -643,6 +667,48 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type RepAttemptCreateNestedManyWithoutAssessmentInput = {
+  create?: Prisma.XOR<Prisma.RepAttemptCreateWithoutAssessmentInput, Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput> | Prisma.RepAttemptCreateWithoutAssessmentInput[] | Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput[]
+  connectOrCreate?: Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput | Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput[]
+  createMany?: Prisma.RepAttemptCreateManyAssessmentInputEnvelope
+  connect?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+}
+
+export type RepAttemptUncheckedCreateNestedManyWithoutAssessmentInput = {
+  create?: Prisma.XOR<Prisma.RepAttemptCreateWithoutAssessmentInput, Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput> | Prisma.RepAttemptCreateWithoutAssessmentInput[] | Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput[]
+  connectOrCreate?: Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput | Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput[]
+  createMany?: Prisma.RepAttemptCreateManyAssessmentInputEnvelope
+  connect?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+}
+
+export type RepAttemptUpdateManyWithoutAssessmentNestedInput = {
+  create?: Prisma.XOR<Prisma.RepAttemptCreateWithoutAssessmentInput, Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput> | Prisma.RepAttemptCreateWithoutAssessmentInput[] | Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput[]
+  connectOrCreate?: Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput | Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput[]
+  upsert?: Prisma.RepAttemptUpsertWithWhereUniqueWithoutAssessmentInput | Prisma.RepAttemptUpsertWithWhereUniqueWithoutAssessmentInput[]
+  createMany?: Prisma.RepAttemptCreateManyAssessmentInputEnvelope
+  set?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  disconnect?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  delete?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  connect?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  update?: Prisma.RepAttemptUpdateWithWhereUniqueWithoutAssessmentInput | Prisma.RepAttemptUpdateWithWhereUniqueWithoutAssessmentInput[]
+  updateMany?: Prisma.RepAttemptUpdateManyWithWhereWithoutAssessmentInput | Prisma.RepAttemptUpdateManyWithWhereWithoutAssessmentInput[]
+  deleteMany?: Prisma.RepAttemptScalarWhereInput | Prisma.RepAttemptScalarWhereInput[]
+}
+
+export type RepAttemptUncheckedUpdateManyWithoutAssessmentNestedInput = {
+  create?: Prisma.XOR<Prisma.RepAttemptCreateWithoutAssessmentInput, Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput> | Prisma.RepAttemptCreateWithoutAssessmentInput[] | Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput[]
+  connectOrCreate?: Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput | Prisma.RepAttemptCreateOrConnectWithoutAssessmentInput[]
+  upsert?: Prisma.RepAttemptUpsertWithWhereUniqueWithoutAssessmentInput | Prisma.RepAttemptUpsertWithWhereUniqueWithoutAssessmentInput[]
+  createMany?: Prisma.RepAttemptCreateManyAssessmentInputEnvelope
+  set?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  disconnect?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  delete?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  connect?: Prisma.RepAttemptWhereUniqueInput | Prisma.RepAttemptWhereUniqueInput[]
+  update?: Prisma.RepAttemptUpdateWithWhereUniqueWithoutAssessmentInput | Prisma.RepAttemptUpdateWithWhereUniqueWithoutAssessmentInput[]
+  updateMany?: Prisma.RepAttemptUpdateManyWithWhereWithoutAssessmentInput | Prisma.RepAttemptUpdateManyWithWhereWithoutAssessmentInput[]
+  deleteMany?: Prisma.RepAttemptScalarWhereInput | Prisma.RepAttemptScalarWhereInput[]
+}
+
 export type RepAttemptCreateWithoutUserInput = {
   id?: string
   status?: $Enums.AttemptStatus
@@ -658,6 +724,7 @@ export type RepAttemptCreateWithoutUserInput = {
   createdAt?: Date | string
   completedAt?: Date | string | null
   rep: Prisma.RepCreateNestedOneWithoutAttemptsInput
+  assessment?: Prisma.AssessmentCreateNestedOneWithoutAttemptsInput
 }
 
 export type RepAttemptUncheckedCreateWithoutUserInput = {
@@ -675,6 +742,7 @@ export type RepAttemptUncheckedCreateWithoutUserInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
+  assessmentId?: string | null
 }
 
 export type RepAttemptCreateOrConnectWithoutUserInput = {
@@ -722,6 +790,7 @@ export type RepAttemptScalarWhereInput = {
   internalScores?: Prisma.JsonNullableFilter<"RepAttempt">
   createdAt?: Prisma.DateTimeFilter<"RepAttempt"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"RepAttempt"> | Date | string | null
+  assessmentId?: Prisma.StringNullableFilter<"RepAttempt"> | string | null
 }
 
 export type RepAttemptCreateWithoutRepInput = {
@@ -739,6 +808,7 @@ export type RepAttemptCreateWithoutRepInput = {
   createdAt?: Date | string
   completedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutAttemptsInput
+  assessment?: Prisma.AssessmentCreateNestedOneWithoutAttemptsInput
 }
 
 export type RepAttemptUncheckedCreateWithoutRepInput = {
@@ -756,6 +826,7 @@ export type RepAttemptUncheckedCreateWithoutRepInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
+  assessmentId?: string | null
 }
 
 export type RepAttemptCreateOrConnectWithoutRepInput = {
@@ -784,6 +855,68 @@ export type RepAttemptUpdateManyWithWhereWithoutRepInput = {
   data: Prisma.XOR<Prisma.RepAttemptUpdateManyMutationInput, Prisma.RepAttemptUncheckedUpdateManyWithoutRepInput>
 }
 
+export type RepAttemptCreateWithoutAssessmentInput = {
+  id?: string
+  status?: $Enums.AttemptStatus
+  transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  userTurns?: number
+  scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallScore?: number | null
+  feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  completedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutAttemptsInput
+  rep: Prisma.RepCreateNestedOneWithoutAttemptsInput
+}
+
+export type RepAttemptUncheckedCreateWithoutAssessmentInput = {
+  id?: string
+  userId: string
+  repId: string
+  status?: $Enums.AttemptStatus
+  transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  userTurns?: number
+  scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallScore?: number | null
+  feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  completedAt?: Date | string | null
+}
+
+export type RepAttemptCreateOrConnectWithoutAssessmentInput = {
+  where: Prisma.RepAttemptWhereUniqueInput
+  create: Prisma.XOR<Prisma.RepAttemptCreateWithoutAssessmentInput, Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput>
+}
+
+export type RepAttemptCreateManyAssessmentInputEnvelope = {
+  data: Prisma.RepAttemptCreateManyAssessmentInput | Prisma.RepAttemptCreateManyAssessmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type RepAttemptUpsertWithWhereUniqueWithoutAssessmentInput = {
+  where: Prisma.RepAttemptWhereUniqueInput
+  update: Prisma.XOR<Prisma.RepAttemptUpdateWithoutAssessmentInput, Prisma.RepAttemptUncheckedUpdateWithoutAssessmentInput>
+  create: Prisma.XOR<Prisma.RepAttemptCreateWithoutAssessmentInput, Prisma.RepAttemptUncheckedCreateWithoutAssessmentInput>
+}
+
+export type RepAttemptUpdateWithWhereUniqueWithoutAssessmentInput = {
+  where: Prisma.RepAttemptWhereUniqueInput
+  data: Prisma.XOR<Prisma.RepAttemptUpdateWithoutAssessmentInput, Prisma.RepAttemptUncheckedUpdateWithoutAssessmentInput>
+}
+
+export type RepAttemptUpdateManyWithWhereWithoutAssessmentInput = {
+  where: Prisma.RepAttemptScalarWhereInput
+  data: Prisma.XOR<Prisma.RepAttemptUpdateManyMutationInput, Prisma.RepAttemptUncheckedUpdateManyWithoutAssessmentInput>
+}
+
 export type RepAttemptCreateManyUserInput = {
   id?: string
   repId: string
@@ -799,6 +932,7 @@ export type RepAttemptCreateManyUserInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
+  assessmentId?: string | null
 }
 
 export type RepAttemptUpdateWithoutUserInput = {
@@ -816,6 +950,7 @@ export type RepAttemptUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rep?: Prisma.RepUpdateOneRequiredWithoutAttemptsNestedInput
+  assessment?: Prisma.AssessmentUpdateOneWithoutAttemptsNestedInput
 }
 
 export type RepAttemptUncheckedUpdateWithoutUserInput = {
@@ -833,6 +968,7 @@ export type RepAttemptUncheckedUpdateWithoutUserInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assessmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RepAttemptUncheckedUpdateManyWithoutUserInput = {
@@ -850,6 +986,7 @@ export type RepAttemptUncheckedUpdateManyWithoutUserInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assessmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RepAttemptCreateManyRepInput = {
@@ -867,6 +1004,7 @@ export type RepAttemptCreateManyRepInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   completedAt?: Date | string | null
+  assessmentId?: string | null
 }
 
 export type RepAttemptUpdateWithoutRepInput = {
@@ -884,6 +1022,7 @@ export type RepAttemptUpdateWithoutRepInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
+  assessment?: Prisma.AssessmentUpdateOneWithoutAttemptsNestedInput
 }
 
 export type RepAttemptUncheckedUpdateWithoutRepInput = {
@@ -901,11 +1040,85 @@ export type RepAttemptUncheckedUpdateWithoutRepInput = {
   internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assessmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RepAttemptUncheckedUpdateManyWithoutRepInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  userTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assessmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type RepAttemptCreateManyAssessmentInput = {
+  id?: string
+  userId: string
+  repId: string
+  status?: $Enums.AttemptStatus
+  transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  userTurns?: number
+  scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallScore?: number | null
+  feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  completedAt?: Date | string | null
+}
+
+export type RepAttemptUpdateWithoutAssessmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  userTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
+  rep?: Prisma.RepUpdateOneRequiredWithoutAttemptsNestedInput
+}
+
+export type RepAttemptUncheckedUpdateWithoutAssessmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  repId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  userTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  scores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  overallScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleProfile?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  trajectory?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  criterionBands?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  internalScores?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type RepAttemptUncheckedUpdateManyWithoutAssessmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  repId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   transcript?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userTurns?: Prisma.IntFieldUpdateOperationsInput | number
@@ -938,8 +1151,10 @@ export type RepAttemptSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
+  assessmentId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
+  assessment?: boolean | Prisma.RepAttempt$assessmentArgs<ExtArgs>
 }, ExtArgs["result"]["repAttempt"]>
 
 export type RepAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -958,8 +1173,10 @@ export type RepAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
+  assessmentId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
+  assessment?: boolean | Prisma.RepAttempt$assessmentArgs<ExtArgs>
 }, ExtArgs["result"]["repAttempt"]>
 
 export type RepAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -978,8 +1195,10 @@ export type RepAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
+  assessmentId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
+  assessment?: boolean | Prisma.RepAttempt$assessmentArgs<ExtArgs>
 }, ExtArgs["result"]["repAttempt"]>
 
 export type RepAttemptSelectScalar = {
@@ -998,20 +1217,24 @@ export type RepAttemptSelectScalar = {
   internalScores?: boolean
   createdAt?: boolean
   completedAt?: boolean
+  assessmentId?: boolean
 }
 
-export type RepAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "repId" | "status" | "transcript" | "userTurns" | "scores" | "overallScore" | "feedback" | "styleProfile" | "trajectory" | "criterionBands" | "internalScores" | "createdAt" | "completedAt", ExtArgs["result"]["repAttempt"]>
+export type RepAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "repId" | "status" | "transcript" | "userTurns" | "scores" | "overallScore" | "feedback" | "styleProfile" | "trajectory" | "criterionBands" | "internalScores" | "createdAt" | "completedAt" | "assessmentId", ExtArgs["result"]["repAttempt"]>
 export type RepAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
+  assessment?: boolean | Prisma.RepAttempt$assessmentArgs<ExtArgs>
 }
 export type RepAttemptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
+  assessment?: boolean | Prisma.RepAttempt$assessmentArgs<ExtArgs>
 }
 export type RepAttemptIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rep?: boolean | Prisma.RepDefaultArgs<ExtArgs>
+  assessment?: boolean | Prisma.RepAttempt$assessmentArgs<ExtArgs>
 }
 
 export type $RepAttemptPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1019,6 +1242,7 @@ export type $RepAttemptPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     rep: Prisma.$RepPayload<ExtArgs>
+    assessment: Prisma.$AssessmentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1036,6 +1260,7 @@ export type $RepAttemptPayload<ExtArgs extends runtime.Types.Extensions.Internal
     internalScores: runtime.JsonValue | null
     createdAt: Date
     completedAt: Date | null
+    assessmentId: string | null
   }, ExtArgs["result"]["repAttempt"]>
   composites: {}
 }
@@ -1432,6 +1657,7 @@ export interface Prisma__RepAttemptClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   rep<T extends Prisma.RepDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RepDefaultArgs<ExtArgs>>): Prisma.Prisma__RepClient<runtime.Types.Result.GetResult<Prisma.$RepPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assessment<T extends Prisma.RepAttempt$assessmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RepAttempt$assessmentArgs<ExtArgs>>): Prisma.Prisma__AssessmentClient<runtime.Types.Result.GetResult<Prisma.$AssessmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1476,6 +1702,7 @@ export interface RepAttemptFieldRefs {
   readonly internalScores: Prisma.FieldRef<"RepAttempt", 'Json'>
   readonly createdAt: Prisma.FieldRef<"RepAttempt", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"RepAttempt", 'DateTime'>
+  readonly assessmentId: Prisma.FieldRef<"RepAttempt", 'String'>
 }
     
 
@@ -1874,6 +2101,25 @@ export type RepAttemptDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many RepAttempts to delete.
    */
   limit?: number
+}
+
+/**
+ * RepAttempt.assessment
+ */
+export type RepAttempt$assessmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assessment
+   */
+  select?: Prisma.AssessmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assessment
+   */
+  omit?: Prisma.AssessmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentInclude<ExtArgs> | null
+  where?: Prisma.AssessmentWhereInput
 }
 
 /**

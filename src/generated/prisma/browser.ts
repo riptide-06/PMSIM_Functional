@@ -42,3 +42,23 @@ export type Agent = Prisma.AgentModel
  * 
  */
 export type RepAttempt = Prisma.RepAttemptModel
+/**
+ * Model Assessment
+ * 
+ */
+export type Assessment = Prisma.AssessmentModel
+/**
+ * Model UserProfile
+ * 
+ */
+export type UserProfile = Prisma.UserProfileModel
+/**
+ * Model Outcome
+ * 
+ */
+export type Outcome = Prisma.OutcomeModel
+/**
+ * Model TelemetryEvent
+ * 
+ */
+export type TelemetryEvent = Prisma.TelemetryEventModel

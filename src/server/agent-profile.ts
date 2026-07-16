@@ -63,6 +63,15 @@ export type UnlockPath = z.infer<typeof unlockPathSchema>;
 export type CounterpartSignalSpec = z.infer<typeof counterpartSignalSpecSchema>;
 export type AgentProfile = z.infer<typeof agentProfileSchema>;
 
+/** The counterpart's archetype = its highest-sensitivity unlock path.
+ *  Drives the assessment's "counterpart read" (build plan §4.2). */
+export function primaryUnlockPath(unlockPaths: UnlockPath[]): UnlockPath["path"] {
+  if (unlockPaths.length === 0) return "safety";
+  return unlockPaths.reduce((best, p) =>
+    p.sensitivity > best.sensitivity ? p : best,
+  ).path;
+}
+
 /** Parse an Agent DB row (Json columns) into a validated profile. */
 export function parseAgentProfile(row: {
   name: string;

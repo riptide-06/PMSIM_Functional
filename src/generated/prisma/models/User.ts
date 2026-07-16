@@ -176,6 +176,9 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   attempts?: Prisma.RepAttemptListRelationFilter
   magicLinks?: Prisma.MagicLinkTokenListRelationFilter
+  assessments?: Prisma.AssessmentListRelationFilter
+  outcomes?: Prisma.OutcomeListRelationFilter
+  profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -185,6 +188,9 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   attempts?: Prisma.RepAttemptOrderByRelationAggregateInput
   magicLinks?: Prisma.MagicLinkTokenOrderByRelationAggregateInput
+  assessments?: Prisma.AssessmentOrderByRelationAggregateInput
+  outcomes?: Prisma.OutcomeOrderByRelationAggregateInput
+  profile?: Prisma.UserProfileOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -197,6 +203,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   attempts?: Prisma.RepAttemptListRelationFilter
   magicLinks?: Prisma.MagicLinkTokenListRelationFilter
+  assessments?: Prisma.AssessmentListRelationFilter
+  outcomes?: Prisma.OutcomeListRelationFilter
+  profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -226,6 +235,9 @@ export type UserCreateInput = {
   createdAt?: Date | string
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -235,6 +247,9 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -244,6 +259,9 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -253,6 +271,9 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -353,12 +374,57 @@ export type UserUpdateOneRequiredWithoutAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAttemptsInput, Prisma.UserUpdateWithoutAttemptsInput>, Prisma.UserUncheckedUpdateWithoutAttemptsInput>
 }
 
+export type UserCreateNestedOneWithoutAssessmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssessmentsInput, Prisma.UserUncheckedCreateWithoutAssessmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssessmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAssessmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssessmentsInput, Prisma.UserUncheckedCreateWithoutAssessmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssessmentsInput
+  upsert?: Prisma.UserUpsertWithoutAssessmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssessmentsInput, Prisma.UserUpdateWithoutAssessmentsInput>, Prisma.UserUncheckedUpdateWithoutAssessmentsInput>
+}
+
+export type UserCreateNestedOneWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfileInput
+  upsert?: Prisma.UserUpsertWithoutProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProfileInput, Prisma.UserUpdateWithoutProfileInput>, Prisma.UserUncheckedUpdateWithoutProfileInput>
+}
+
+export type UserCreateNestedOneWithoutOutcomesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOutcomesInput, Prisma.UserUncheckedCreateWithoutOutcomesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOutcomesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOutcomesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOutcomesInput, Prisma.UserUncheckedCreateWithoutOutcomesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOutcomesInput
+  upsert?: Prisma.UserUpsertWithoutOutcomesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOutcomesInput, Prisma.UserUpdateWithoutOutcomesInput>, Prisma.UserUncheckedUpdateWithoutOutcomesInput>
+}
+
 export type UserCreateWithoutMagicLinksInput = {
   id?: string
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMagicLinksInput = {
@@ -367,6 +433,9 @@ export type UserUncheckedCreateWithoutMagicLinksInput = {
   isGuest?: boolean
   createdAt?: Date | string
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMagicLinksInput = {
@@ -391,6 +460,9 @@ export type UserUpdateWithoutMagicLinksInput = {
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMagicLinksInput = {
@@ -399,6 +471,9 @@ export type UserUncheckedUpdateWithoutMagicLinksInput = {
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAttemptsInput = {
@@ -407,6 +482,9 @@ export type UserCreateWithoutAttemptsInput = {
   isGuest?: boolean
   createdAt?: Date | string
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAttemptsInput = {
@@ -415,6 +493,9 @@ export type UserUncheckedCreateWithoutAttemptsInput = {
   isGuest?: boolean
   createdAt?: Date | string
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAttemptsInput = {
@@ -439,6 +520,9 @@ export type UserUpdateWithoutAttemptsInput = {
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttemptsInput = {
@@ -447,6 +531,189 @@ export type UserUncheckedUpdateWithoutAttemptsInput = {
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAssessmentsInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAssessmentsInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAssessmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssessmentsInput, Prisma.UserUncheckedCreateWithoutAssessmentsInput>
+}
+
+export type UserUpsertWithoutAssessmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssessmentsInput, Prisma.UserUncheckedUpdateWithoutAssessmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssessmentsInput, Prisma.UserUncheckedCreateWithoutAssessmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssessmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssessmentsInput, Prisma.UserUncheckedUpdateWithoutAssessmentsInput>
+}
+
+export type UserUpdateWithoutAssessmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssessmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutProfileInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutProfileInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
+}
+
+export type UserUpsertWithoutProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProfileInput, Prisma.UserUncheckedUpdateWithoutProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProfileInput, Prisma.UserUncheckedUpdateWithoutProfileInput>
+}
+
+export type UserUpdateWithoutProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutOutcomesInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutOutcomesInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutOutcomesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOutcomesInput, Prisma.UserUncheckedCreateWithoutOutcomesInput>
+}
+
+export type UserUpsertWithoutOutcomesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOutcomesInput, Prisma.UserUncheckedUpdateWithoutOutcomesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOutcomesInput, Prisma.UserUncheckedCreateWithoutOutcomesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOutcomesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOutcomesInput, Prisma.UserUncheckedUpdateWithoutOutcomesInput>
+}
+
+export type UserUpdateWithoutOutcomesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOutcomesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -457,11 +724,15 @@ export type UserUncheckedUpdateWithoutAttemptsInput = {
 export type UserCountOutputType = {
   attempts: number
   magicLinks: number
+  assessments: number
+  outcomes: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempts?: boolean | UserCountOutputTypeCountAttemptsArgs
   magicLinks?: boolean | UserCountOutputTypeCountMagicLinksArgs
+  assessments?: boolean | UserCountOutputTypeCountAssessmentsArgs
+  outcomes?: boolean | UserCountOutputTypeCountOutcomesArgs
 }
 
 /**
@@ -488,6 +759,20 @@ export type UserCountOutputTypeCountMagicLinksArgs<ExtArgs extends runtime.Types
   where?: Prisma.MagicLinkTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssessmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOutcomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OutcomeWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -496,6 +781,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   attempts?: boolean | Prisma.User$attemptsArgs<ExtArgs>
   magicLinks?: boolean | Prisma.User$magicLinksArgs<ExtArgs>
+  assessments?: boolean | Prisma.User$assessmentsArgs<ExtArgs>
+  outcomes?: boolean | Prisma.User$outcomesArgs<ExtArgs>
+  profile?: boolean | Prisma.User$profileArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -524,6 +812,9 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempts?: boolean | Prisma.User$attemptsArgs<ExtArgs>
   magicLinks?: boolean | Prisma.User$magicLinksArgs<ExtArgs>
+  assessments?: boolean | Prisma.User$assessmentsArgs<ExtArgs>
+  outcomes?: boolean | Prisma.User$outcomesArgs<ExtArgs>
+  profile?: boolean | Prisma.User$profileArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -534,6 +825,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     attempts: Prisma.$RepAttemptPayload<ExtArgs>[]
     magicLinks: Prisma.$MagicLinkTokenPayload<ExtArgs>[]
+    assessments: Prisma.$AssessmentPayload<ExtArgs>[]
+    outcomes: Prisma.$OutcomePayload<ExtArgs>[]
+    profile: Prisma.$UserProfilePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -936,6 +1230,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attempts<T extends Prisma.User$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   magicLinks<T extends Prisma.User$magicLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$magicLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MagicLinkTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assessments<T extends Prisma.User$assessmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assessmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  outcomes<T extends Prisma.User$outcomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outcomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutcomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  profile<T extends Prisma.User$profileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$profileArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1407,6 +1704,73 @@ export type User$magicLinksArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.MagicLinkTokenScalarFieldEnum | Prisma.MagicLinkTokenScalarFieldEnum[]
+}
+
+/**
+ * User.assessments
+ */
+export type User$assessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assessment
+   */
+  select?: Prisma.AssessmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assessment
+   */
+  omit?: Prisma.AssessmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentInclude<ExtArgs> | null
+  where?: Prisma.AssessmentWhereInput
+  orderBy?: Prisma.AssessmentOrderByWithRelationInput | Prisma.AssessmentOrderByWithRelationInput[]
+  cursor?: Prisma.AssessmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssessmentScalarFieldEnum | Prisma.AssessmentScalarFieldEnum[]
+}
+
+/**
+ * User.outcomes
+ */
+export type User$outcomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Outcome
+   */
+  select?: Prisma.OutcomeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Outcome
+   */
+  omit?: Prisma.OutcomeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OutcomeInclude<ExtArgs> | null
+  where?: Prisma.OutcomeWhereInput
+  orderBy?: Prisma.OutcomeOrderByWithRelationInput | Prisma.OutcomeOrderByWithRelationInput[]
+  cursor?: Prisma.OutcomeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OutcomeScalarFieldEnum | Prisma.OutcomeScalarFieldEnum[]
+}
+
+/**
+ * User.profile
+ */
+export type User$profileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserProfile
+   */
+  select?: Prisma.UserProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserProfile
+   */
+  omit?: Prisma.UserProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserProfileInclude<ExtArgs> | null
+  where?: Prisma.UserProfileWhereInput
 }
 
 /**

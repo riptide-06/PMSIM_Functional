@@ -55,7 +55,11 @@ export const ModelName = {
   MagicLinkToken: 'MagicLinkToken',
   Rep: 'Rep',
   Agent: 'Agent',
-  RepAttempt: 'RepAttempt'
+  RepAttempt: 'RepAttempt',
+  Assessment: 'Assessment',
+  UserProfile: 'UserProfile',
+  Outcome: 'Outcome',
+  TelemetryEvent: 'TelemetryEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -150,10 +154,59 @@ export const RepAttemptScalarFieldEnum = {
   criterionBands: 'criterionBands',
   internalScores: 'internalScores',
   createdAt: 'createdAt',
-  completedAt: 'completedAt'
+  completedAt: 'completedAt',
+  assessmentId: 'assessmentId'
 } as const
 
 export type RepAttemptScalarFieldEnum = (typeof RepAttemptScalarFieldEnum)[keyof typeof RepAttemptScalarFieldEnum]
+
+
+export const AssessmentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  status: 'status',
+  repSlugs: 'repSlugs',
+  profile: 'profile',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type AssessmentScalarFieldEnum = (typeof AssessmentScalarFieldEnum)[keyof typeof AssessmentScalarFieldEnum]
+
+
+export const UserProfileScalarFieldEnum = {
+  userId: 'userId',
+  styleAggregate: 'styleAggregate',
+  competencyAggregate: 'competencyAggregate',
+  attemptsGraded: 'attemptsGraded',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[keyof typeof UserProfileScalarFieldEnum]
+
+
+export const OutcomeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  companyTag: 'companyTag',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type OutcomeScalarFieldEnum = (typeof OutcomeScalarFieldEnum)[keyof typeof OutcomeScalarFieldEnum]
+
+
+export const TelemetryEventScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  userId: 'userId',
+  props: 'props',
+  createdAt: 'createdAt'
+} as const
+
+export type TelemetryEventScalarFieldEnum = (typeof TelemetryEventScalarFieldEnum)[keyof typeof TelemetryEventScalarFieldEnum]
 
 
 export const SortOrder = {
