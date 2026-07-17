@@ -38,6 +38,31 @@ export default async function Home() {
         </p>
       </header>
 
+      <Link
+        href="/assessment"
+        className="group block rounded-2xl border-2 border-pine/30 bg-pine-tint/50 p-7 mb-8 transition-all hover:border-pine hover:shadow-[0_10px_30px_-12px_rgba(35,79,59,0.3)] rise-in"
+      >
+        <div className="flex items-baseline justify-between gap-4 mb-2">
+          <h2 className="font-display text-2xl text-pine-deep">
+            Placement Assessment
+          </h2>
+          <span className="shrink-0 rounded-full bg-pine text-paper-raised px-3 py-1 text-xs font-semibold">
+            ~25 min
+          </span>
+        </div>
+        <p className="text-pine-deep/80 leading-relaxed mb-4">
+          Three conversations, three very different people. Find out your style,
+          who you read well, and what to practice next.
+        </p>
+        <p className="text-sm font-semibold text-pine group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+          Take the assessment <span aria-hidden>→</span>
+        </p>
+      </Link>
+
+      <p className="text-xs font-semibold tracking-[0.18em] uppercase text-ink-soft mb-4">
+        Or practice a single rep
+      </p>
+
       <section className="space-y-4">
         {reps.map((rep) => (
           <Link

@@ -33,13 +33,36 @@ interface AttemptState {
   userTurns: number;
 }
 
-export function RepExperience({ rep }: { rep: RepInfo }) {
+export function RepExperience({
+  rep,
+  assessmentId,
+  onRepComplete,
+}: {
+  rep: RepInfo;
+  /** When set, this rep runs as part of a placement assessment. */
+  assessmentId?: string;
+  /** In assessment mode, called when the rep completes — instead of showing
+   *  the score card (grades are withheld until the assessment is done). */
+  onRepComplete?: () => void;
+}) {
   const [attempt, setAttempt] = useState<AttemptState | null>(null);
   const [grading, setGrading] = useState(false);
+  const inAssessment = Boolean(assessmentId);
+  const completed = attempt?.status === "COMPLETED";
 
   const start = trpc.attempt.start.useMutation({
     onSuccess: (data) => setAttempt(data as AttemptState),
   });
+
+  // In assessment mode, signal completion to the orchestrator once (it owns the
+  // interstitial + advance); the score card is withheld until the end.
+  const notified = useRef(false);
+  useEffect(() => {
+    if (inAssessment && completed && !notified.current) {
+      notified.current = true;
+      onRepComplete?.();
+    }
+  }, [inAssessment, completed, onRepComplete]);
 
   if (!attempt) {
     return (
@@ -47,12 +70,21 @@ export function RepExperience({ rep }: { rep: RepInfo }) {
         rep={rep}
         starting={start.isPending}
         error={start.error?.message ?? null}
-        onStart={() => start.mutate({ repId: rep.id })}
+        inAssessment={inAssessment}
+        onStart={() => start.mutate({ repId: rep.id, assessmentId })}
       />
     );
   }
 
-  if (attempt.status === "COMPLETED") {
+  if (completed) {
+    if (inAssessment) {
+      // Brief holding screen; the orchestrator takes over on the next tick.
+      return (
+        <main className="mx-auto w-full max-w-lg px-6 py-24 flex-1 text-center text-ink-soft">
+          Conversation complete — moving on…
+        </main>
+      );
+    }
     return <ScoreCard rep={rep} attemptId={attempt.id} />;
   }
 
@@ -73,21 +105,25 @@ function IntroScreen({
   rep,
   starting,
   error,
+  inAssessment,
   onStart,
 }: {
   rep: RepInfo;
   starting: boolean;
   error: string | null;
+  inAssessment?: boolean;
   onStart: () => void;
 }) {
   return (
     <main className="mx-auto w-full max-w-2xl px-6 py-14 flex-1 rise-in">
-      <Link
-        href="/"
-        className="text-sm font-semibold text-ink-soft hover:text-pine transition-colors"
-      >
-        ← All reps
-      </Link>
+      {!inAssessment && (
+        <Link
+          href="/"
+          className="text-sm font-semibold text-ink-soft hover:text-pine transition-colors"
+        >
+          ← All reps
+        </Link>
+      )}
 
       <h1 className="font-display text-4xl mt-6 mb-8">{rep.title}</h1>
 
