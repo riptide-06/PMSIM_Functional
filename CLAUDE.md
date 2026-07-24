@@ -2,8 +2,33 @@
 
 # Build state (maintained per master build plan — update after every phase)
 
-## Current phase: Gate 1 GREEN (Phase 1 complete). Next: Phase 2.
-See PHASE_REPORT_1.md for the full Phase 1 writeup and gate evidence.
+## Build status: ALL FOUR GATES GREEN (Phases 1-4 complete).
+See PHASE_REPORT_1..4.md for per-phase writeups and gate evidence. Summary:
+- Phase 1 (Gate 1): grader v2 (4-pass, no numbers, cited bands), cost governor,
+  agent resistance model, score card. Calibration 19/19 dev + prod.
+- Phase 2 (Gate 2): Marcus + Priya as pure seed data (diff-proven), self-play
+  harness green, calibration extended to 12 transcripts.
+- Phase 3 (Gate 3): placement assessment (Amanda→Marcus→Priya, no mid-flow
+  grades, resumable, 7-day expiry), PM profile (style fingerprint, counterpart
+  read, competency matrix, focus plan), outcomes + telemetry.
+- Phase 4 (Gate 4): rep library, per-family band-trend progress, daily rep +
+  streak, cohort layer (/cohort/[code]), share cards.
+
+## Verification scripts (all no-HTTP or scripted-HTTP; some cost tokens)
+- `calibration/run.ts` — grader regression (19 assertions / 12 transcripts).
+  Dev: `LLM_COACH_MODE=dev npx tsx calibration/run.ts`. Prod: drop the env var.
+- `scripts/self-play.ts` — synthetic personas vs live agents + grading.
+- `scripts/gate3-assessment.ts` — full assessment via `appRouter.createCaller`
+  (fresh Prisma client — avoids the stale-dev-server-client gotcha).
+- `scripts/gate4-retention.ts` — streak/daily/cohort/telemetry (no LLM, $0).
+- `scripts/e2e-rep.ts`, `scripts/e2e-assessment.ts` — HTTP-stack e2e (need a
+  freshly-restarted dev server after migrations).
+
+## IMPORTANT gotcha: after ANY schema change on this machine
+Run `npx prisma generate` AND restart the dev server — a long-running
+`next dev` caches its Prisma client and won't see new models/columns, causing
+"Cannot read properties of undefined (reading '<model>')". Standalone tsx
+scripts get a fresh client and are unaffected.
 
 ## Architecture (as of Phase 1)
 - **Single LLM abstraction** (`src/server/llm.ts`): `llm.complete` /

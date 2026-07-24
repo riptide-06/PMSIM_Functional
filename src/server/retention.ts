@@ -19,12 +19,17 @@ export function dayKey(date: Date): string {
   }).format(date);
 }
 
-/** Previous day's key (for streak continuity checks). */
+/** Previous day's key (for streak continuity checks). Pure calendar arithmetic
+ *  on the YYYY-MM-DD key — must NOT re-apply the timezone (that would shift the
+ *  UTC-midnight date back an extra day). */
 export function previousDayKey(key: string): string {
   const [y, m, d] = key.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
   dt.setUTCDate(dt.getUTCDate() - 1);
-  return dayKey(dt);
+  const yy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(dt.getUTCDate()).padStart(2, "0");
+  return `${yy}-${mm}-${dd}`;
 }
 
 /**
