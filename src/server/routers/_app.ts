@@ -3,8 +3,14 @@ import { z } from "zod";
 import { createMagicLink } from "../auth";
 import { gradeAttempt, type ScoreCard } from "../grader";
 import { generateAgentReply } from "../agent";
-import { parseAgentProfile } from "../agent-profile";
-import { parseRubric, parseTranscript, type TranscriptEntry } from "../transcript";
+import { parseAgentProfile, primaryUnlockPath, unlockPathSchema } from "../agent-profile";
+import { buildFamilyProgress } from "../profile";
+import {
+  parseRubric,
+  parseTranscript,
+  criterionFamilySchema,
+  type TranscriptEntry,
+} from "../transcript";
 import { ensureUserProcedure, publicProcedure, router, sessionProcedure } from "../trpc";
 import type { Context } from "../trpc";
 import { logEvent } from "../telemetry";
@@ -14,8 +20,18 @@ import {
   maybeCompleteAssessment,
   updateUserProfile,
 } from "../assessment";
+import { dailyRepIndex, dayKey, recordRepForStreak } from "../retention";
 
 const MAX_MESSAGE_LENGTH = 2000;
+
+// Stored criterionBands shape, for the progress query.
+const progressBandsSchema = z.array(
+  z.object({
+    criterion: z.string(),
+    family: criterionFamilySchema,
+    band: z.enum(["Needs reps", "Developing", "Solid", "Strong"]),
+  }),
+);
 
 function attemptView(attempt: {
   id: string;
@@ -88,6 +104,7 @@ async function runGrading(
     // Post-grade aggregation is best-effort — never fail a graded rep on it.
     try {
       await updateUserProfile(updated.userId);
+      await recordRepForStreak(updated.userId);
       if (updated.assessmentId) {
         await maybeCompleteAssessment(updated.assessmentId);
       }
@@ -145,6 +162,57 @@ export const appRouter = router({
         },
       }),
     ),
+
+    /** Rich rep-library cards: counterpart type, difficulty, attempts count. */
+    library: publicProcedure.query(async ({ ctx }) => {
+      const reps = await ctx.prisma.rep.findMany({
+        orderBy: { createdAt: "asc" },
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          objective: true,
+          turnBudget: true,
+          agents: { select: { name: true, resistanceLevel: true, unlockPaths: true } },
+        },
+      });
+      // Per-user attempt counts (only when there's a session).
+      let counts = new Map<string, number>();
+      if (ctx.userId) {
+        const grouped = await ctx.prisma.repAttempt.groupBy({
+          by: ["repId"],
+          where: { userId: ctx.userId, status: "COMPLETED" },
+          _count: { _all: true },
+        });
+        counts = new Map(grouped.map((g) => [g.repId, g._count._all]));
+      }
+      return reps.map((r) => {
+        const agent = r.agents[0];
+        const paths = z.array(unlockPathSchema).catch([]).parse(agent?.unlockPaths ?? []);
+        return {
+          slug: r.slug,
+          title: r.title,
+          objective: r.objective,
+          turnBudget: r.turnBudget,
+          agentName: agent?.name ?? "",
+          counterpartType: agent ? primaryUnlockPath(paths) : "safety",
+          difficulty: agent?.resistanceLevel ?? 2,
+          attemptsCompleted: counts.get(r.id) ?? 0,
+        };
+      });
+    }),
+
+    /** Today's date-seeded daily rep — same for everyone on a given day. */
+    daily: publicProcedure.query(async ({ ctx }) => {
+      const reps = await ctx.prisma.rep.findMany({
+        orderBy: { createdAt: "asc" },
+        select: { slug: true, title: true, objective: true, turnBudget: true },
+      });
+      if (reps.length === 0) return null;
+      const key = dayKey(new Date());
+      const rep = reps[dailyRepIndex(key, reps.length)];
+      return { dayKey: key, ...rep };
+    }),
     bySlug: publicProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ ctx, input }) => {
@@ -362,6 +430,28 @@ export const appRouter = router({
       }),
     ),
 
+    /** Per-family band timeline with trend arrows (bands only, build plan §5). */
+    progress: sessionProcedure.query(async ({ ctx }) => {
+      const rows = await ctx.prisma.repAttempt.findMany({
+        where: { userId: ctx.userId, status: "COMPLETED" },
+        orderBy: { completedAt: "asc" },
+        select: { completedAt: true, criterionBands: true, internalScores: true },
+      });
+      const inputs = rows
+        .map((r) => {
+          const bands = progressBandsSchema.safeParse(r.criterionBands);
+          if (!bands.success || !r.completedAt) return null;
+          const scores = z.record(z.string(), z.number()).catch({}).parse(r.internalScores);
+          return {
+            completedAt: r.completedAt,
+            criterionBands: bands.data,
+            internalScores: scores,
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+      return buildFamilyProgress(inputs);
+    }),
+
     /** Log a share event (build plan §4.3 telemetry). */
     logShare: sessionProcedure
       .input(z.object({ attemptId: z.string() }))
@@ -408,6 +498,90 @@ export const appRouter = router({
     get: sessionProcedure
       .input(z.object({ assessmentId: z.string() }))
       .query(({ ctx, input }) => assessmentView(ctx, input.assessmentId)),
+  }),
+
+  user: router({
+    /** Streak + cohort + display name for the signed-in user. */
+    stats: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.userId) return null;
+      const user = await ctx.prisma.user.findUnique({
+        where: { id: ctx.userId },
+        select: {
+          streakCount: true,
+          longestStreak: true,
+          lastRepDay: true,
+          cohortCode: true,
+          displayName: true,
+          cohort: { select: { name: true } },
+        },
+      });
+      return user;
+    }),
+
+    /** Join a cohort by code and set a display name (build plan §5). */
+    setCohort: ensureUserProcedure
+      .input(
+        z.object({
+          code: z.string().trim().min(1).max(64),
+          displayName: z.string().trim().min(1).max(80),
+        }),
+      )
+      .mutation(async ({ ctx, input }) => {
+        const code = input.code.toLowerCase();
+        const cohort = await ctx.prisma.cohort.findUnique({ where: { code } });
+        if (!cohort) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "No cohort with that code" });
+        }
+        await ctx.prisma.user.update({
+          where: { id: ctx.userId },
+          data: { cohortCode: code, displayName: input.displayName },
+        });
+        return { code: cohort.code, name: cohort.name };
+      }),
+  }),
+
+  cohort: router({
+    /** Public cohort page data — no numeric ranking (build plan §5). */
+    get: publicProcedure
+      .input(z.object({ code: z.string() }))
+      .query(async ({ ctx, input }) => {
+        const code = input.code.toLowerCase();
+        const cohort = await ctx.prisma.cohort.findUnique({
+          where: { code },
+          select: {
+            code: true,
+            name: true,
+            members: {
+              select: {
+                displayName: true,
+                streakCount: true,
+                profile: { select: { competencyAggregate: true } },
+                _count: { select: { attempts: true } },
+              },
+            },
+          },
+        });
+        if (!cohort) throw new TRPCError({ code: "NOT_FOUND" });
+
+        // Members with a display name, sorted by reps completed (not a numeric
+        // leaderboard — just an ordering; no scores shown).
+        const members = cohort.members
+          .filter((m) => m.displayName)
+          .map((m) => {
+            const agg = Array.isArray(m.profile?.competencyAggregate)
+              ? (m.profile!.competencyAggregate as { family: string; band: string }[])
+              : [];
+            return {
+              displayName: m.displayName as string,
+              streak: m.streakCount,
+              repsCompleted: m._count.attempts,
+              headlineBands: agg.slice(0, 3).map((b) => ({ family: b.family, band: b.band })),
+            };
+          })
+          .sort((a, b) => b.repsCompleted - a.repsCompleted);
+
+        return { code: cohort.code, name: cohort.name, members };
+      }),
   }),
 
   outcome: router({

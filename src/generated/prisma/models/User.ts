@@ -20,8 +20,20 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  streakCount: number | null
+  longestStreak: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  streakCount: number | null
+  longestStreak: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -29,6 +41,11 @@ export type UserMinAggregateOutputType = {
   email: string | null
   isGuest: boolean | null
   createdAt: Date | null
+  cohortCode: string | null
+  displayName: string | null
+  streakCount: number | null
+  longestStreak: number | null
+  lastRepDay: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -36,6 +53,11 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   isGuest: boolean | null
   createdAt: Date | null
+  cohortCode: string | null
+  displayName: string | null
+  streakCount: number | null
+  longestStreak: number | null
+  lastRepDay: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -43,15 +65,35 @@ export type UserCountAggregateOutputType = {
   email: number
   isGuest: number
   createdAt: number
+  cohortCode: number
+  displayName: number
+  streakCount: number
+  longestStreak: number
+  lastRepDay: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  streakCount?: true
+  longestStreak?: true
+}
+
+export type UserSumAggregateInputType = {
+  streakCount?: true
+  longestStreak?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
   email?: true
   isGuest?: true
   createdAt?: true
+  cohortCode?: true
+  displayName?: true
+  streakCount?: true
+  longestStreak?: true
+  lastRepDay?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -59,6 +101,11 @@ export type UserMaxAggregateInputType = {
   email?: true
   isGuest?: true
   createdAt?: true
+  cohortCode?: true
+  displayName?: true
+  streakCount?: true
+  longestStreak?: true
+  lastRepDay?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -66,6 +113,11 @@ export type UserCountAggregateInputType = {
   email?: true
   isGuest?: true
   createdAt?: true
+  cohortCode?: true
+  displayName?: true
+  streakCount?: true
+  longestStreak?: true
+  lastRepDay?: true
   _all?: true
 }
 
@@ -107,6 +159,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -137,6 +201,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -146,7 +212,14 @@ export type UserGroupByOutputType = {
   email: string | null
   isGuest: boolean
   createdAt: Date
+  cohortCode: string | null
+  displayName: string | null
+  streakCount: number
+  longestStreak: number
+  lastRepDay: string | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -174,11 +247,17 @@ export type UserWhereInput = {
   email?: Prisma.StringNullableFilter<"User"> | string | null
   isGuest?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  cohortCode?: Prisma.StringNullableFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableFilter<"User"> | string | null
+  streakCount?: Prisma.IntFilter<"User"> | number
+  longestStreak?: Prisma.IntFilter<"User"> | number
+  lastRepDay?: Prisma.StringNullableFilter<"User"> | string | null
   attempts?: Prisma.RepAttemptListRelationFilter
   magicLinks?: Prisma.MagicLinkTokenListRelationFilter
   assessments?: Prisma.AssessmentListRelationFilter
   outcomes?: Prisma.OutcomeListRelationFilter
   profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
+  cohort?: Prisma.XOR<Prisma.CohortNullableScalarRelationFilter, Prisma.CohortWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -186,11 +265,17 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   isGuest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  cohortCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  displayName?: Prisma.SortOrderInput | Prisma.SortOrder
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
+  lastRepDay?: Prisma.SortOrderInput | Prisma.SortOrder
   attempts?: Prisma.RepAttemptOrderByRelationAggregateInput
   magicLinks?: Prisma.MagicLinkTokenOrderByRelationAggregateInput
   assessments?: Prisma.AssessmentOrderByRelationAggregateInput
   outcomes?: Prisma.OutcomeOrderByRelationAggregateInput
   profile?: Prisma.UserProfileOrderByWithRelationInput
+  cohort?: Prisma.CohortOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -201,11 +286,17 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   isGuest?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  cohortCode?: Prisma.StringNullableFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableFilter<"User"> | string | null
+  streakCount?: Prisma.IntFilter<"User"> | number
+  longestStreak?: Prisma.IntFilter<"User"> | number
+  lastRepDay?: Prisma.StringNullableFilter<"User"> | string | null
   attempts?: Prisma.RepAttemptListRelationFilter
   magicLinks?: Prisma.MagicLinkTokenListRelationFilter
   assessments?: Prisma.AssessmentListRelationFilter
   outcomes?: Prisma.OutcomeListRelationFilter
   profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
+  cohort?: Prisma.XOR<Prisma.CohortNullableScalarRelationFilter, Prisma.CohortWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -213,9 +304,16 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   isGuest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  cohortCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  displayName?: Prisma.SortOrderInput | Prisma.SortOrder
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
+  lastRepDay?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -226,6 +324,11 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   isGuest?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  cohortCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  streakCount?: Prisma.IntWithAggregatesFilter<"User"> | number
+  longestStreak?: Prisma.IntWithAggregatesFilter<"User"> | number
+  lastRepDay?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -233,11 +336,16 @@ export type UserCreateInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  cohort?: Prisma.CohortCreateNestedOneWithoutMembersInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -245,6 +353,11 @@ export type UserUncheckedCreateInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
@@ -257,11 +370,16 @@ export type UserUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  cohort?: Prisma.CohortUpdateOneWithoutMembersNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -269,6 +387,11 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
@@ -281,6 +404,11 @@ export type UserCreateManyInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -288,6 +416,10 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -295,6 +427,11 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -302,6 +439,16 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   isGuest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  cohortCode?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
+  lastRepDay?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -309,6 +456,11 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   isGuest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  cohortCode?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
+  lastRepDay?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -316,6 +468,26 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   isGuest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  cohortCode?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
+  lastRepDay?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  streakCount?: Prisma.SortOrder
+  longestStreak?: Prisma.SortOrder
+}
+
+export type UserListRelationFilter = {
+  every?: Prisma.UserWhereInput
+  some?: Prisma.UserWhereInput
+  none?: Prisma.UserWhereInput
+}
+
+export type UserOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -342,6 +514,56 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type UserCreateNestedManyWithoutCohortInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCohortInput, Prisma.UserUncheckedCreateWithoutCohortInput> | Prisma.UserCreateWithoutCohortInput[] | Prisma.UserUncheckedCreateWithoutCohortInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCohortInput | Prisma.UserCreateOrConnectWithoutCohortInput[]
+  createMany?: Prisma.UserCreateManyCohortInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutCohortInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCohortInput, Prisma.UserUncheckedCreateWithoutCohortInput> | Prisma.UserCreateWithoutCohortInput[] | Prisma.UserUncheckedCreateWithoutCohortInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCohortInput | Prisma.UserCreateOrConnectWithoutCohortInput[]
+  createMany?: Prisma.UserCreateManyCohortInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutCohortNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCohortInput, Prisma.UserUncheckedCreateWithoutCohortInput> | Prisma.UserCreateWithoutCohortInput[] | Prisma.UserUncheckedCreateWithoutCohortInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCohortInput | Prisma.UserCreateOrConnectWithoutCohortInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutCohortInput | Prisma.UserUpsertWithWhereUniqueWithoutCohortInput[]
+  createMany?: Prisma.UserCreateManyCohortInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutCohortInput | Prisma.UserUpdateWithWhereUniqueWithoutCohortInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutCohortInput | Prisma.UserUpdateManyWithWhereWithoutCohortInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutCohortNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCohortInput, Prisma.UserUncheckedCreateWithoutCohortInput> | Prisma.UserCreateWithoutCohortInput[] | Prisma.UserUncheckedCreateWithoutCohortInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCohortInput | Prisma.UserCreateOrConnectWithoutCohortInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutCohortInput | Prisma.UserUpsertWithWhereUniqueWithoutCohortInput[]
+  createMany?: Prisma.UserCreateManyCohortInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutCohortInput | Prisma.UserUpdateWithWhereUniqueWithoutCohortInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutCohortInput | Prisma.UserUpdateManyWithWhereWithoutCohortInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
 export type UserCreateNestedOneWithoutMagicLinksInput = {
@@ -416,15 +638,93 @@ export type UserUpdateOneRequiredWithoutOutcomesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOutcomesInput, Prisma.UserUpdateWithoutOutcomesInput>, Prisma.UserUncheckedUpdateWithoutOutcomesInput>
 }
 
+export type UserCreateWithoutCohortInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
+  attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCohortInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
+  attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
+  outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCohortInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCohortInput, Prisma.UserUncheckedCreateWithoutCohortInput>
+}
+
+export type UserCreateManyCohortInputEnvelope = {
+  data: Prisma.UserCreateManyCohortInput | Prisma.UserCreateManyCohortInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutCohortInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCohortInput, Prisma.UserUncheckedUpdateWithoutCohortInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCohortInput, Prisma.UserUncheckedCreateWithoutCohortInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutCohortInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCohortInput, Prisma.UserUncheckedUpdateWithoutCohortInput>
+}
+
+export type UserUpdateManyWithWhereWithoutCohortInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutCohortInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.StringFilter<"User"> | string
+  email?: Prisma.StringNullableFilter<"User"> | string | null
+  isGuest?: Prisma.BoolFilter<"User"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  cohortCode?: Prisma.StringNullableFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableFilter<"User"> | string | null
+  streakCount?: Prisma.IntFilter<"User"> | number
+  longestStreak?: Prisma.IntFilter<"User"> | number
+  lastRepDay?: Prisma.StringNullableFilter<"User"> | string | null
+}
+
 export type UserCreateWithoutMagicLinksInput = {
   id?: string
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  cohort?: Prisma.CohortCreateNestedOneWithoutMembersInput
 }
 
 export type UserUncheckedCreateWithoutMagicLinksInput = {
@@ -432,6 +732,11 @@ export type UserUncheckedCreateWithoutMagicLinksInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
@@ -459,10 +764,15 @@ export type UserUpdateWithoutMagicLinksInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  cohort?: Prisma.CohortUpdateOneWithoutMembersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMagicLinksInput = {
@@ -470,6 +780,11 @@ export type UserUncheckedUpdateWithoutMagicLinksInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
@@ -481,10 +796,15 @@ export type UserCreateWithoutAttemptsInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  cohort?: Prisma.CohortCreateNestedOneWithoutMembersInput
 }
 
 export type UserUncheckedCreateWithoutAttemptsInput = {
@@ -492,6 +812,11 @@ export type UserUncheckedCreateWithoutAttemptsInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
@@ -519,10 +844,15 @@ export type UserUpdateWithoutAttemptsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  cohort?: Prisma.CohortUpdateOneWithoutMembersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttemptsInput = {
@@ -530,6 +860,11 @@ export type UserUncheckedUpdateWithoutAttemptsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
@@ -541,10 +876,15 @@ export type UserCreateWithoutAssessmentsInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  cohort?: Prisma.CohortCreateNestedOneWithoutMembersInput
 }
 
 export type UserUncheckedCreateWithoutAssessmentsInput = {
@@ -552,6 +892,11 @@ export type UserUncheckedCreateWithoutAssessmentsInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeUncheckedCreateNestedManyWithoutUserInput
@@ -579,10 +924,15 @@ export type UserUpdateWithoutAssessmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  cohort?: Prisma.CohortUpdateOneWithoutMembersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssessmentsInput = {
@@ -590,6 +940,11 @@ export type UserUncheckedUpdateWithoutAssessmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
@@ -601,10 +956,15 @@ export type UserCreateWithoutProfileInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
   outcomes?: Prisma.OutcomeCreateNestedManyWithoutUserInput
+  cohort?: Prisma.CohortCreateNestedOneWithoutMembersInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -612,6 +972,11 @@ export type UserUncheckedCreateWithoutProfileInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
@@ -639,10 +1004,15 @@ export type UserUpdateWithoutProfileInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
   outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+  cohort?: Prisma.CohortUpdateOneWithoutMembersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -650,6 +1020,11 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
@@ -661,10 +1036,15 @@ export type UserCreateWithoutOutcomesInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  cohort?: Prisma.CohortCreateNestedOneWithoutMembersInput
 }
 
 export type UserUncheckedCreateWithoutOutcomesInput = {
@@ -672,6 +1052,11 @@ export type UserUncheckedCreateWithoutOutcomesInput = {
   email?: string | null
   isGuest?: boolean
   createdAt?: Date | string
+  cohortCode?: string | null
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
   attempts?: Prisma.RepAttemptUncheckedCreateNestedManyWithoutUserInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
   assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutUserInput
@@ -699,10 +1084,15 @@ export type UserUpdateWithoutOutcomesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  cohort?: Prisma.CohortUpdateOneWithoutMembersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOutcomesInput = {
@@ -710,10 +1100,69 @@ export type UserUncheckedUpdateWithoutOutcomesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cohortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
   magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateManyCohortInput = {
+  id?: string
+  email?: string | null
+  isGuest?: boolean
+  createdAt?: Date | string
+  displayName?: string | null
+  streakCount?: number
+  longestStreak?: number
+  lastRepDay?: string | null
+}
+
+export type UserUpdateWithoutCohortInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempts?: Prisma.RepAttemptUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCohortInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempts?: Prisma.RepAttemptUncheckedUpdateManyWithoutUserNestedInput
+  magicLinks?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutUserNestedInput
+  outcomes?: Prisma.OutcomeUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutCohortInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isGuest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streakCount?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRepDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -779,11 +1228,17 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   isGuest?: boolean
   createdAt?: boolean
+  cohortCode?: boolean
+  displayName?: boolean
+  streakCount?: boolean
+  longestStreak?: boolean
+  lastRepDay?: boolean
   attempts?: boolean | Prisma.User$attemptsArgs<ExtArgs>
   magicLinks?: boolean | Prisma.User$magicLinksArgs<ExtArgs>
   assessments?: boolean | Prisma.User$assessmentsArgs<ExtArgs>
   outcomes?: boolean | Prisma.User$outcomesArgs<ExtArgs>
   profile?: boolean | Prisma.User$profileArgs<ExtArgs>
+  cohort?: boolean | Prisma.User$cohortArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -792,6 +1247,12 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   isGuest?: boolean
   createdAt?: boolean
+  cohortCode?: boolean
+  displayName?: boolean
+  streakCount?: boolean
+  longestStreak?: boolean
+  lastRepDay?: boolean
+  cohort?: boolean | Prisma.User$cohortArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -799,6 +1260,12 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   isGuest?: boolean
   createdAt?: boolean
+  cohortCode?: boolean
+  displayName?: boolean
+  streakCount?: boolean
+  longestStreak?: boolean
+  lastRepDay?: boolean
+  cohort?: boolean | Prisma.User$cohortArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -806,19 +1273,29 @@ export type UserSelectScalar = {
   email?: boolean
   isGuest?: boolean
   createdAt?: boolean
+  cohortCode?: boolean
+  displayName?: boolean
+  streakCount?: boolean
+  longestStreak?: boolean
+  lastRepDay?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "isGuest" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "isGuest" | "createdAt" | "cohortCode" | "displayName" | "streakCount" | "longestStreak" | "lastRepDay", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempts?: boolean | Prisma.User$attemptsArgs<ExtArgs>
   magicLinks?: boolean | Prisma.User$magicLinksArgs<ExtArgs>
   assessments?: boolean | Prisma.User$assessmentsArgs<ExtArgs>
   outcomes?: boolean | Prisma.User$outcomesArgs<ExtArgs>
   profile?: boolean | Prisma.User$profileArgs<ExtArgs>
+  cohort?: boolean | Prisma.User$cohortArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cohort?: boolean | Prisma.User$cohortArgs<ExtArgs>
+}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cohort?: boolean | Prisma.User$cohortArgs<ExtArgs>
+}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
@@ -828,12 +1305,18 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assessments: Prisma.$AssessmentPayload<ExtArgs>[]
     outcomes: Prisma.$OutcomePayload<ExtArgs>[]
     profile: Prisma.$UserProfilePayload<ExtArgs> | null
+    cohort: Prisma.$CohortPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string | null
     isGuest: boolean
     createdAt: Date
+    cohortCode: string | null
+    displayName: string | null
+    streakCount: number
+    longestStreak: number
+    lastRepDay: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1233,6 +1716,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   assessments<T extends Prisma.User$assessmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assessmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outcomes<T extends Prisma.User$outcomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outcomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutcomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   profile<T extends Prisma.User$profileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$profileArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cohort<T extends Prisma.User$cohortArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cohortArgs<ExtArgs>>): Prisma.Prisma__CohortClient<runtime.Types.Result.GetResult<Prisma.$CohortPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1266,6 +1750,11 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly isGuest: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly cohortCode: Prisma.FieldRef<"User", 'String'>
+  readonly displayName: Prisma.FieldRef<"User", 'String'>
+  readonly streakCount: Prisma.FieldRef<"User", 'Int'>
+  readonly longestStreak: Prisma.FieldRef<"User", 'Int'>
+  readonly lastRepDay: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -1520,6 +2009,10 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1590,6 +2083,10 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1771,6 +2268,25 @@ export type User$profileArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.UserProfileInclude<ExtArgs> | null
   where?: Prisma.UserProfileWhereInput
+}
+
+/**
+ * User.cohort
+ */
+export type User$cohortArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Cohort
+   */
+  select?: Prisma.CohortSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Cohort
+   */
+  omit?: Prisma.CohortOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CohortInclude<ExtArgs> | null
+  where?: Prisma.CohortWhereInput
 }
 
 /**

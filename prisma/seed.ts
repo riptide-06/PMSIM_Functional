@@ -57,6 +57,17 @@ async function main() {
       console.log(`Created rep "${seed.title}" (${rep.id})`);
     }
   }
+
+  // Cohorts (build plan §5). Idempotent.
+  const COHORTS = [{ code: "pmc-ucsc", name: "PMC UCSC" }];
+  for (const c of COHORTS) {
+    await prisma.cohort.upsert({
+      where: { code: c.code },
+      create: c,
+      update: { name: c.name },
+    });
+    console.log(`Cohort "${c.name}" (${c.code})`);
+  }
 }
 
 main()

@@ -13,11 +13,30 @@ model User {
   isGuest   Boolean  @default(true)
   createdAt DateTime @default(now())
 
+  // Retention / cohort (build plan §5).
+  cohortCode    String? // optional cohort membership
+  displayName   String? // "First L." — how the user appears on the cohort page
+  streakCount   Int      @default(0) // current daily-rep streak
+  longestStreak Int      @default(0)
+  lastRepDay    String? // YYYY-MM-DD (America/Los_Angeles) of the last completed rep
+
   attempts    RepAttempt[]
   magicLinks  MagicLinkToken[]
   assessments Assessment[]
   outcomes    Outcome[]
   profile     UserProfile?
+  cohort      Cohort?  @relation(fields: [cohortCode], references: [code], onDelete: SetNull)
+
+  @@index([cohortCode])
+}
+
+// A cohort (e.g. PMC UCSC). Members are users with a matching cohortCode.
+model Cohort {
+  code      String   @id // short join code, e.g. "pmc-ucsc"
+  name      String
+  createdAt DateTime @default(now())
+
+  members User[]
 }
 
 model MagicLinkToken {

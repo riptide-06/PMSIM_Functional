@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Cohort: 'Cohort',
   MagicLinkToken: 'MagicLinkToken',
   Rep: 'Rep',
   Agent: 'Agent',
@@ -82,10 +83,24 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   isGuest: 'isGuest',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  cohortCode: 'cohortCode',
+  displayName: 'displayName',
+  streakCount: 'streakCount',
+  longestStreak: 'longestStreak',
+  lastRepDay: 'lastRepDay'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const CohortScalarFieldEnum = {
+  code: 'code',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type CohortScalarFieldEnum = (typeof CohortScalarFieldEnum)[keyof typeof CohortScalarFieldEnum]
 
 
 export const MagicLinkTokenScalarFieldEnum = {

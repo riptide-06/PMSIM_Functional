@@ -237,6 +237,72 @@ export function buildPMProfile(attempts: ProfileAttemptInput[]): PMProfile {
   };
 }
 
+/* ----------------------- Per-family progress (band timeline) ----------------------- */
+
+export interface ProgressAttemptInput {
+  completedAt: Date;
+  criterionBands: { criterion: string; family: CriterionFamily; band: Band }[];
+  internalScores: Record<string, number>;
+}
+
+export interface FamilyProgress {
+  family: CriterionFamily;
+  currentBand: Band;
+  trend: "up" | "flat" | "down";
+  /** band per attempt, oldest -> newest (bands only; no numbers surfaced) */
+  points: Band[];
+}
+
+/**
+ * Per-family band timeline with a trend arrow. The trend direction is computed
+ * from the BACKGROUND internal scores (so it's more sensitive than bands alone),
+ * but only bands are returned for display (build plan §5: "displaying bands only").
+ */
+export function buildFamilyProgress(attempts: ProgressAttemptInput[]): FamilyProgress[] {
+  const ordered = [...attempts].sort(
+    (a, b) => a.completedAt.getTime() - b.completedAt.getTime(),
+  );
+  const families = new Set<CriterionFamily>();
+  for (const a of ordered) for (const c of a.criterionBands) families.add(c.family);
+
+  const result: FamilyProgress[] = [];
+  for (const family of families) {
+    const points: Band[] = [];
+    const internalSeries: number[] = [];
+    for (const a of ordered) {
+      const crits = a.criterionBands.filter((c) => c.family === family);
+      if (crits.length === 0) continue;
+      points.push(averageBand(crits.map((c) => bandRank(c.band))));
+      const scores = crits
+        .map((c) => a.internalScores[c.criterion])
+        .filter((n): n is number => typeof n === "number");
+      if (scores.length > 0) {
+        internalSeries.push(scores.reduce((s, n) => s + n, 0) / scores.length);
+      }
+    }
+    if (points.length === 0) continue;
+
+    // Trend: compare the latest internal score to the mean of prior ones.
+    let trend: "up" | "flat" | "down" = "flat";
+    if (internalSeries.length >= 2) {
+      const latest = internalSeries[internalSeries.length - 1];
+      const prior = internalSeries.slice(0, -1);
+      const priorMean = prior.reduce((s, n) => s + n, 0) / prior.length;
+      const delta = latest - priorMean;
+      if (delta > 4) trend = "up";
+      else if (delta < -4) trend = "down";
+    }
+
+    result.push({
+      family,
+      currentBand: points[points.length - 1],
+      trend,
+      points,
+    });
+  }
+  return result;
+}
+
 function buildSignatureInsight(
   strengths: CounterpartReadEntry[],
   gaps: CounterpartReadEntry[],

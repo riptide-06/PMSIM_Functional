@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/Cohort'
 export type * from './models/MagicLinkToken'
 export type * from './models/Rep'
 export type * from './models/Agent'

@@ -498,14 +498,6 @@ export type EnumRepTypeFieldUpdateOperationsInput = {
   set?: $Enums.RepType
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type RepCreateNestedOneWithoutAgentsInput = {
   create?: Prisma.XOR<Prisma.RepCreateWithoutAgentsInput, Prisma.RepUncheckedCreateWithoutAgentsInput>
   connectOrCreate?: Prisma.RepCreateOrConnectWithoutAgentsInput
