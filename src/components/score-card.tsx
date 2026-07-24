@@ -37,6 +37,7 @@ function BandChip({ band }: { band: Band }) {
 export function ScoreCard({ rep, attemptId }: { rep: RepInfo; attemptId: string }) {
   const [copied, setCopied] = useState(false);
   const { data, isLoading, error } = trpc.attempt.get.useQuery({ attemptId });
+  const logShare = trpc.attempt.logShare.useMutation();
 
   if (isLoading) {
     return (
@@ -57,6 +58,7 @@ export function ScoreCard({ rep, attemptId }: { rep: RepInfo; attemptId: string 
   const shareUrl = `/api/share/${attemptId}`;
 
   async function share() {
+    logShare.mutate({ attemptId });
     const absolute = new URL(shareUrl, window.location.origin).toString();
     try {
       await navigator.clipboard.writeText(absolute);
